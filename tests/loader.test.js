@@ -2,91 +2,123 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { renderToString } from 'vue/server-renderer'
 import { createSSRApp, nextTick, ref } from 'vue'
 import AppLoader from '../components/AppLoader.vue'
+import AppImage from '../components/AppImage.vue'
+import { initialLoaderScript } from '../utils/initial-loader.js'
 import { mount } from './helpers'
 
 let hooks
+let nuxtApp
 
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance', 'Date', 'requestAnimationFrame', 'cancelAnimationFrame'] })
+  vi.useFakeTimers()
   hooks = new Map()
+  nuxtApp = { isHydrating: true, hook(name, callback) {
+    hooks.set(name, callback)
+    return () => hooks.delete(name)
+  } }
   const state = new Map()
   vi.stubGlobal('useState', (key, init) => {
     if (!state.has(key)) state.set(key, ref(init()))
     return state.get(key)
   })
-  vi.spyOn(document, 'readyState', 'get').mockReturnValue('complete')
-  vi.stubGlobal('useNuxtApp', () => ({ hook(name, callback) {
-    hooks.set(name, callback)
-    return () => hooks.delete(name)
-  } }))
+  vi.stubGlobal('useNuxtApp', () => nuxtApp)
+  document.documentElement.removeAttribute('data-initial-loading')
   document.body.innerHTML = '<main id="main-content">Portfolio content</main>'
 })
 
-afterEach(() => vi.useRealTimers())
-
-it('shows the first-load animation even when the document is already loaded, without covering generated HTML', async () => {
-  const app = createSSRApp(AppLoader)
-  app.config.globalProperties.$t = key => key
-  expect(await renderToString(app)).not.toContain('class="app-loader"')
-  const { element } = mount(AppLoader)
-  await nextTick()
-  expect(element.querySelector('.app-loader')).not.toBeNull()
-  expect(document.querySelector('main').hasAttribute('aria-busy')).toBe(false)
-  await vi.advanceTimersByTimeAsync(850)
-  expect(element.querySelector('.app-loader')).not.toBeNull()
-  await vi.advanceTimersByTimeAsync(400)
-  expect(element.querySelector('.app-loader')).toBeNull()
+afterEach(() => {
+  document.documentElement.removeAttribute('data-initial-loading')
+  vi.useRealTimers()
 })
 
-it('waits for the initial document load instead of ending on a timer or page-navigation event', async () => {
-  vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading')
+it('includes the loader in the initial HTML before hydration, without removing page content', async () => {
+  const app = createSSRApp(AppLoader)
+  app.component('AppImage', AppImage)
+  app.config.globalProperties.$t = key => key
+  const html = await renderToString(app)
+  expect(html).toContain('class="app-loader"')
+  expect(html).toContain('role="status"')
+  expect(html).not.toContain('<progress')
+  expect(document.querySelector('main').textContent).toBe('Portfolio content')
+})
+
+it('activates in the head and dismisses immediately when hydration finishes', async () => {
+  new Function(initialLoaderScript)()
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(true)
   const { element } = mount(AppLoader)
-  await vi.advanceTimersByTimeAsync(2500)
+  await nextTick()
   expect(element.querySelector('[role="status"]').textContent).toBe('Loading')
-  expect(element.querySelector('progress')).toBeNull()
-  expect(document.querySelector('main').getAttribute('aria-busy')).toBe('true')
   expect(hooks.has('page:loading:start')).toBe(false)
   expect(hooks.has('page:loading:end')).toBe(false)
+  // Unrelated resources finishing must not end application startup.
   window.dispatchEvent(new Event('load'))
-  expect(document.querySelector('main').hasAttribute('aria-busy')).toBe(false)
-  await vi.advanceTimersByTimeAsync(400)
+  expect(element.querySelector('.app-loader')).not.toBeNull()
+  hooks.get('app:suspense:resolve')()
+  await nextTick()
+  expect(element.querySelector('.app-loader')).toBeNull()
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(false)
+  expect(vi.getTimerCount()).toBe(0)
+  expect(hooks.size).toBe(0)
+})
+
+it('reveals prerendered content after five seconds if the application never starts', async () => {
+  new Function(initialLoaderScript)()
+  await vi.advanceTimersByTimeAsync(4999)
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(true)
+  await vi.advanceTimersByTimeAsync(1)
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(false)
+  expect(document.querySelector('main').textContent).toBe('Portfolio content')
+})
+
+it('never reactivates the overlay when the head bootstrap is blocked', async () => {
+  const { element } = mount(AppLoader)
+  await nextTick()
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(false)
+  hooks.get('app:suspense:resolve')()
+  await nextTick()
   expect(element.querySelector('.app-loader')).toBeNull()
 })
 
-it('does not replay on subsequent document-load events or layout remounts during browsing', async () => {
+it('does not replay after navigation or a layout remount', async () => {
+  new Function(initialLoaderScript)()
   const first = mount(AppLoader)
-  await vi.advanceTimersByTimeAsync(1250)
-  window.dispatchEvent(new Event('load'))
+  hooks.get('app:suspense:resolve')()
   await nextTick()
-  expect(first.element.querySelector('.app-loader')).toBeNull()
   first.unmount()
   const second = mount(AppLoader)
   await nextTick()
   expect(second.element.querySelector('.app-loader')).toBeNull()
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(false)
   expect(hooks.size).toBe(0)
 })
 
-it('clears busy state on startup errors and dismisses the animation', async () => {
-  vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading')
+it('dismisses immediately if hydration has already finished', async () => {
+  new Function(initialLoaderScript)()
+  nuxtApp.isHydrating = false
   const { element } = mount(AppLoader)
-  expect(document.querySelector('main').getAttribute('aria-busy')).toBe('true')
-  hooks.get('app:error')()
-  expect(document.querySelector('main').hasAttribute('aria-busy')).toBe(false)
-  await vi.advanceTimersByTimeAsync(1250)
+  await nextTick()
   expect(element.querySelector('.app-loader')).toBeNull()
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(false)
+  expect(vi.getTimerCount()).toBe(0)
 })
 
-it('removes the initial-load listener, hooks and timers when unmounted', async () => {
-  vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading')
-  const remove = vi.spyOn(window, 'removeEventListener')
+it('reveals content and cleans up hooks on startup errors or unmount', async () => {
+  new Function(initialLoaderScript)()
   const { element, unmount } = mount(AppLoader)
+  hooks.get('app:error')()
   await nextTick()
-  expect(element.querySelector('.app-loader')).not.toBeNull()
-  unmount()
-  expect(remove).toHaveBeenCalledWith('load', expect.any(Function))
-  expect(hooks.size).toBe(0)
-  expect(document.querySelector('main').hasAttribute('aria-busy')).toBe(false)
-  window.dispatchEvent(new Event('load'))
-  await vi.advanceTimersByTimeAsync(1250)
   expect(element.querySelector('.app-loader')).toBeNull()
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(false)
+  expect(hooks.size).toBe(0)
+  expect(vi.getTimerCount()).toBe(0)
+  unmount()
+})
+
+it('cleans up an unfinished initial load when unmounted', () => {
+  new Function(initialLoaderScript)()
+  const { unmount } = mount(AppLoader)
+  unmount()
+  expect(document.documentElement.hasAttribute('data-initial-loading')).toBe(false)
+  expect(hooks.size).toBe(0)
+  expect(vi.getTimerCount()).toBe(0)
 })

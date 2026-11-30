@@ -1,87 +1,55 @@
 <template>
-  <Transition name="app-loader">
-    <div v-if="isVisible" class="app-loader">
-      <div class="app-loader__content">
-        <AppImage class="app-loader__logo" src="/images/yr-logo-transparent.svg" alt="" width="136" height="81" />
+  <div v-if="!initialLoadComplete" class="app-loader">
+    <div class="app-loader__content">
+      <AppImage class="app-loader__logo" src="/images/yr-logo-transparent.svg" alt="" width="136" height="81" />
 
-        <div class="app-loader__identity" dir="ltr" aria-hidden="true">
-          <span>YRLP</span>
-          <span class="app-loader__separator"></span>
-          <span>PORTFOLIO</span>
-        </div>
-
-        <p class="app-loader__label" role="status">{{ $t("loading") }}</p>
+      <div class="app-loader__identity" dir="ltr" aria-hidden="true">
+        <span>YRLP</span>
+        <span class="app-loader__separator"></span>
+        <span>PORTFOLIO</span>
       </div>
+
+      <p class="app-loader__label" role="status">{{ $t("loading") }}</p>
     </div>
-  </Transition>
+  </div>
 </template>
 
 <script setup>
 const nuxtApp = useNuxtApp();
-const isVisible = ref(false);
-const initialLoadStarted = useState("initial-page-loader-started", () => false);
-
-const MINIMUM_VISIBLE = 900;
-
-let shownAt = 0;
-let hideTimer;
+const initialLoadComplete = useState("initial-page-loader-complete", () => false);
+let removeReadyHook;
 let removeErrorHook;
 
-function setDocumentBusy(isBusy) {
-  if (!import.meta.client) return;
-
-  if (isBusy) {
-    document.getElementById("main-content")?.setAttribute("aria-busy", "true");
-  } else {
-    document.getElementById("main-content")?.removeAttribute("aria-busy");
-  }
-}
-
-function showLoader() {
-  window.clearTimeout(hideTimer);
-  shownAt = window.performance.now();
-  isVisible.value = true;
-  setDocumentBusy(true);
-}
-
-function hideLoader() {
-  setDocumentBusy(false);
-  if (!isVisible.value) return;
-
-  const elapsed = window.performance.now() - shownAt;
-  window.clearTimeout(hideTimer);
-  hideTimer = window.setTimeout(() => {
-    isVisible.value = false;
-  }, Math.max(0, MINIMUM_VISIBLE - elapsed));
+function finishLoading() {
+  window.clearTimeout(window.__yrlpLoaderTimeout);
+  document.documentElement.removeAttribute("data-initial-loading");
+  initialLoadComplete.value = true;
+  removeReadyHook?.();
+  removeErrorHook?.();
 }
 
 onMounted(() => {
-  if (initialLoadStarted.value) return;
-  initialLoadStarted.value = true;
+  if (initialLoadComplete.value) return;
 
-  removeErrorHook = nuxtApp.hook("app:error", hideLoader);
-  showLoader();
-  if (document.readyState === "complete") hideLoader();
-  else window.addEventListener("load", hideLoader, { once: true });
+  removeErrorHook = nuxtApp.hook("app:error", finishLoading);
+  if (nuxtApp.isHydrating) {
+    removeReadyHook = nuxtApp.hook("app:suspense:resolve", finishLoading);
+  } else {
+    finishLoading();
+  }
 });
 
-onBeforeUnmount(() => {
-  window.clearTimeout(hideTimer);
-  window.removeEventListener("load", hideLoader);
-  removeErrorHook?.();
-  setDocumentBusy(false);
-});
+onBeforeUnmount(finishLoading);
 </script>
 
 <style lang="scss" scoped>
 .app-loader {
-  --loader-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --loader-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: grid;
+  display: none;
   place-items: center;
   box-sizing: border-box;
   padding: 24px;
@@ -89,6 +57,10 @@ onBeforeUnmount(() => {
   color: var(--color-text);
   background-color: var(--color-surface);
   isolation: isolate;
+
+  html[data-initial-loading] & {
+    display: grid;
+  }
 
   &::before {
     content: "";
@@ -147,26 +119,6 @@ onBeforeUnmount(() => {
   line-height: 1.5;
 }
 
-.app-loader-enter-active,
-.app-loader-leave-active {
-  transition: opacity 240ms var(--loader-ease-out);
-
-  .app-loader__content {
-    transition: opacity 240ms var(--loader-ease-out),
-      transform 240ms var(--loader-ease-out);
-  }
-}
-
-.app-loader-enter-from,
-.app-loader-leave-to {
-  opacity: 0;
-
-  .app-loader__content {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.97);
-  }
-}
-
 @keyframes loader-breathe {
   from {
     opacity: 0.78;
@@ -183,18 +135,6 @@ onBeforeUnmount(() => {
   .app-loader__logo {
     transform: none;
     animation: loader-fade 1.1s linear infinite alternate;
-  }
-
-  .app-loader-enter-active,
-  .app-loader-leave-active,
-  .app-loader-enter-active .app-loader__content,
-  .app-loader-leave-active .app-loader__content {
-    transition-duration: 160ms;
-  }
-
-  .app-loader-enter-from .app-loader__content,
-  .app-loader-leave-to .app-loader__content {
-    transform: none;
   }
 }
 
