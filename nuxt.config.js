@@ -49,8 +49,9 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/favicon/site.webmanifest' },
       ],
       script: [
-        { key: 'initial-loader', innerHTML: initialLoaderScript, tagPriority: 51 },
+        { key: 'initial-loader', 'data-cfasync': 'false', innerHTML: initialLoaderScript, tagPriority: 51 },
         {
+          'data-cfasync': 'false',
           innerHTML: `(function () {
               var savedTheme;
               try { savedTheme = localStorage.getItem('theme'); } catch (error) {}

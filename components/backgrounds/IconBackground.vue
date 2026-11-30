@@ -10,6 +10,7 @@
 
 <script>
 const icons = [
+  "yr-logo",
   "fa-solid fa-bug",
   "fa-solid fa-coffee",
   "fa-solid fa-code-branch",
@@ -112,6 +113,12 @@ export default {
       isReady: false,
       resizeObserver: null,
       resizeFrame: null,
+      readyFrame: null,
+      visibilityObserver: null,
+      motionQuery: null,
+      isInView: false,
+      highlightTimer: null,
+      highlightedIcon: null,
     };
   },
   computed: {
@@ -136,6 +143,15 @@ export default {
       window.addEventListener("resize", this.queueLayoutUpdate, { passive: true });
     }
 
+    this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.motionQuery.addEventListener('change', this.queueHighlight);
+    document.addEventListener('visibilitychange', this.queueHighlight);
+    this.visibilityObserver = new IntersectionObserver(([entry]) => {
+      this.isInView = entry.isIntersecting;
+      this.queueHighlight();
+    });
+    this.visibilityObserver.observe(this.$refs.iconBackground);
+
     await this.$nextTick();
 
     try {
@@ -149,11 +165,19 @@ export default {
       // Reveal the decorative background even if a browser cannot load a font.
     }
 
-    requestAnimationFrame(() => {
+    if (!this.$refs.iconBackground) return;
+    this.readyFrame = requestAnimationFrame(() => {
+      this.readyFrame = null;
       this.isReady = true;
+      this.queueHighlight();
     });
   },
   beforeUnmount() {
+    this.clearHighlight();
+    this.visibilityObserver?.disconnect();
+    this.motionQuery?.removeEventListener('change', this.queueHighlight);
+    document.removeEventListener('visibilitychange', this.queueHighlight);
+    if (this.readyFrame) cancelAnimationFrame(this.readyFrame);
     this.resizeObserver?.disconnect();
     window.removeEventListener("resize", this.queueLayoutUpdate);
 
@@ -162,6 +186,31 @@ export default {
     }
   },
   methods: {
+    clearHighlight() {
+      window.clearTimeout(this.highlightTimer);
+      this.highlightTimer = null;
+      this.highlightedIcon?.classList.remove('is-highlighted');
+      this.highlightedIcon = null;
+    },
+    queueHighlight() {
+      this.clearHighlight();
+      if (!this.$refs.iconBackground || !this.isReady || !this.isInView || document.hidden || this.motionQuery.matches) return;
+
+      this.highlightTimer = window.setTimeout(() => {
+        const section = this.$refs.iconBackground;
+        const bounds = section.getBoundingClientRect();
+        const visibleIcons = [...section.querySelectorAll('i')].filter(icon => {
+          const rect = icon.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          return x > Math.max(0, bounds.left) && x < Math.min(window.innerWidth, bounds.right)
+            && y > Math.max(0, bounds.top) && y < Math.min(window.innerHeight, bounds.bottom);
+        });
+        this.highlightedIcon = visibleIcons[Math.floor(Math.random() * visibleIcons.length)] || null;
+        this.highlightedIcon?.classList.add('is-highlighted');
+        this.highlightTimer = window.setTimeout(this.queueHighlight, 1400);
+      }, 4000 + Math.random() * 4000);
+    },
     queueLayoutUpdate() {
       if (this.resizeFrame) {
         cancelAnimationFrame(this.resizeFrame);
@@ -247,10 +296,26 @@ section {
     user-select: none;
     cursor: default;
 
-    &:hover {
-      color: var(--green-1);
-      text-shadow: 0 0 120px var(--green-1);
-      transition-duration: 0s;
+    &.yr-logo {
+      inline-size: 1.15em;
+      block-size: 1em;
+      margin-inline: auto;
+      background-color: currentColor;
+      -webkit-mask: url("/images/yr-logo-transparent.svg") center / contain no-repeat;
+      mask: url("/images/yr-logo-transparent.svg") center / contain no-repeat;
+      forced-color-adjust: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &.is-highlighted { color: var(--green-1); }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--green-1);
+        text-shadow: 0 0 120px var(--green-1);
+        transition-duration: 0s;
+      }
     }
   }
 }
