@@ -1,6 +1,11 @@
+import { nextTick } from 'vue'
+
 const THEMES = ['system', 'dark', 'light']
+let themeTransition
+let themeChange = 0
 
 export const useTheme = () => {
+  const { $gsap } = useNuxtApp()
   const theme = useState('theme', () => 'dark')
   const resolvedTheme = useState('resolved-theme', () => 'dark')
 
@@ -12,25 +17,28 @@ export const useTheme = () => {
     ],
   }))
 
-  const applyTheme = (nextTheme, persist = true) => {
+  const applyTheme = (nextTheme, persist = true, animate = false) => {
     const normalizedTheme = THEMES.includes(nextTheme) ? nextTheme : 'dark'
-    theme.value = normalizedTheme
+    const nextResolvedTheme = import.meta.client && normalizedTheme === 'system'
+      ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : normalizedTheme
+    const request = import.meta.client ? ++themeChange : 0
 
-    if (import.meta.client) {
+    const update = () => {
+      if (import.meta.client && request !== themeChange) return
+      theme.value = normalizedTheme
+      if (!import.meta.client) return
+
+      resolvedTheme.value = nextResolvedTheme
       const root = document.documentElement
-      resolvedTheme.value = normalizedTheme === 'system'
-        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        : normalizedTheme
-      root.dataset.theme = resolvedTheme.value
+      root.dataset.theme = nextResolvedTheme
       root.style.colorScheme = normalizedTheme === 'system' ? 'light dark' : normalizedTheme
-
       document.querySelector('meta[name="color-scheme"]')?.setAttribute(
         'content', normalizedTheme === 'system' ? 'light dark' : normalizedTheme,
       )
-
-      const themeColor = document.querySelector('meta[name="theme-color"]')
-      themeColor?.setAttribute('content', resolvedTheme.value === 'light' ? '#f7f9f6' : '#131313')
-
+      document.querySelector('meta[name="theme-color"]')?.setAttribute(
+        'content', nextResolvedTheme === 'light' ? '#f7f9f6' : '#131313',
+      )
       if (persist) {
         try {
           localStorage.setItem('theme', normalizedTheme)
@@ -38,6 +46,48 @@ export const useTheme = () => {
           // Apply the selected theme even when browser storage is blocked.
         }
       }
+    }
+
+    if (!import.meta.client) return update()
+    themeTransition?.skipTransition()
+    themeTransition = undefined
+    const root = document.documentElement
+    root.removeAttribute('data-theme-transition')
+    if (!animate || root.dataset.theme === nextResolvedTheme || !document.startViewTransition
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return update()
+
+    // Snapshotting moving content would crossfade two different positions.
+    const isMoving = $gsap?.isTweening('#main-content, #main-content *')
+      || document.getAnimations().some(animation => animation.playState === 'running'
+        && animation.effect?.target?.matches?.('.menu__content, .desktop-settings-popover')
+        && ['transform', 'translate', 'scale', 'rotate'].includes(animation.transitionProperty))
+    if (isMoving) return update()
+
+    root.setAttribute('data-theme-transition', '')
+    const cleanup = () => {
+      if (request !== themeChange) return
+      themeTransition = undefined
+      root.removeAttribute('data-theme-transition')
+    }
+    try {
+      const transition = document.startViewTransition(async () => {
+        update()
+        await nextTick()
+        if (request !== themeChange) return
+        // Capture final theme colors instead of a half-finished hover/body color transition.
+        for (const animation of document.getAnimations()) {
+          if (['color', 'background-color', 'border-color', 'fill', 'stroke'].includes(animation.transitionProperty)) {
+            animation.finish()
+          }
+        }
+      })
+      themeTransition = transition
+      // A skipped capture rejects ready, but still applies the requested theme.
+      transition.ready.catch(() => {})
+      transition.finished.then(cleanup, cleanup)
+    } catch {
+      cleanup()
+      update()
     }
   }
 
@@ -72,7 +122,7 @@ export const useTheme = () => {
   return {
     theme: readonly(theme),
     isDark: computed(() => resolvedTheme.value === 'dark'),
-    setTheme: applyTheme,
+    setTheme: nextTheme => applyTheme(nextTheme, true, true),
     initializeTheme,
   }
 }
