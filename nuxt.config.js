@@ -1,3 +1,5 @@
+import { initialLoaderScript } from './utils/initial-loader.js'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-04-01',
@@ -47,6 +49,7 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/favicon/site.webmanifest' },
       ],
       script: [
+        { key: 'initial-loader', innerHTML: initialLoaderScript, tagPriority: 51 },
         {
           innerHTML: `(function () {
               var savedTheme;

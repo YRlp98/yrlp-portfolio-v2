@@ -8,13 +8,13 @@
     </div>
 
     <dialog id="mobile-menu" ref="menuDialog" class="menu__box" :aria-label="$t('mobileNavigation')"
-      @close="isOpen = false">
+      @close="isOpen = $event.target.open" @cancel.prevent="closeMenu">
       <header class="menu__header">
         <div class="menu__header-content default-margin">
           <nuxt-link class="menu__brand" :to="$localePath('/')" @click="closeMenu">
             <AppImage src="/images/yr-logo-transparent.svg" :alt="$t('siteLogoAlt')" width="44" height="27" />
           </nuxt-link>
-          <form method="dialog">
+          <form method="dialog" @submit.prevent="closeMenu">
             <button type="submit" class="menu__btn menu__btn--close" :aria-label="$t('closeMenu')" autofocus>
               <span aria-hidden="true"></span>
             </button>
@@ -54,6 +54,7 @@ export default {
   data() {
     return {
       isOpen: false,
+      pendingClose: null,
       navItems: [
         { label: 'home', path: '/' },
         { label: 'aboutMe', path: '/#homeAboutMe' },
@@ -75,11 +76,28 @@ export default {
         && this.$route.hash === (hash ? `#${hash}` : '');
     },
     openMenu() {
-      this.$refs.menuDialog.showModal();
+      const dialog = this.$refs.menuDialog;
+      if (dialog.open && !dialog.hasAttribute('data-closing')) return;
+      this.pendingClose = null;
+      dialog.setAttribute('data-closing', '');
+      dialog.showModal();
+      // Commit the starting style before revealing, including browsers without @starting-style.
+      window.getComputedStyle(dialog).opacity;
+      dialog.removeAttribute('data-closing');
       this.isOpen = true;
     },
-    closeMenu() {
-      this.$refs.menuDialog.close();
+    async closeMenu() {
+      const dialog = this.$refs.menuDialog;
+      if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+      const request = Symbol('close');
+      this.pendingClose = request;
+      dialog.setAttribute('data-closing', '');
+      // Keep native focus containment until the exit finishes, including Safari and Firefox.
+      await Promise.allSettled(dialog.getAnimations({ subtree: true }).map(animation => animation.finished));
+      if (this.pendingClose !== request) return;
+      dialog.close();
+      dialog.removeAttribute('data-closing');
+      this.pendingClose = null;
       this.isOpen = false;
     },
     handleBreakpoint(event) {
@@ -92,6 +110,8 @@ export default {
   },
   beforeUnmount() {
     this.desktopBreakpoint.removeEventListener('change', this.handleBreakpoint);
+    this.pendingClose = null;
+    this.$refs.menuDialog.close();
   },
 };
 </script>
@@ -266,5 +286,50 @@ export default {
 
 @include mediaQueryMin("md") {
   .hamburger-menu { display: none; }
+}
+</style>
+
+
+<style lang="scss">
+.menu__box {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  opacity: 0;
+  transition-property: opacity, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+.menu__box::backdrop {
+  opacity: 0;
+  transition-property: opacity, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  transition-behavior: allow-discrete;
+}
+
+.menu__box[open]:not([data-closing]),
+.menu__box[open]:not([data-closing])::backdrop {
+  opacity: 1;
+}
+
+// The dialog has already faded out before close(); release the top layer immediately.
+.menu__box:not([open]),
+.menu__box:not([open])::backdrop { transition-duration: 0s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu__box .menu__content {
+    transform: translateY(-8px);
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .menu__box[open]:not([data-closing]) .menu__content {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__box,
+  .menu__box::backdrop { transition-duration: 80ms; }
 }
 </style>
