@@ -10,6 +10,7 @@
 
 <script>
 const icons = [
+  "yr-logo",
   "fa-solid fa-bug",
   "fa-solid fa-coffee",
   "fa-solid fa-code-branch",
@@ -246,6 +247,16 @@ section {
     transition: color 1s, text-shadow 1s;
     user-select: none;
     cursor: default;
+
+    &.yr-logo {
+      inline-size: 1.15em;
+      block-size: 1em;
+      margin-inline: auto;
+      background-color: currentColor;
+      -webkit-mask: url("/images/yr-logo-transparent.svg") center / contain no-repeat;
+      mask: url("/images/yr-logo-transparent.svg") center / contain no-repeat;
+      forced-color-adjust: none;
+    }
 
     &:hover {
       color: var(--green-1);
