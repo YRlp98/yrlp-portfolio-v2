@@ -1,8 +1,19 @@
 import { initialLoaderScript } from './utils/initial-loader.js'
+import fallbackPosts from './data/blogs.json' with { type: 'json' }
+import { fetchVirgoolPosts } from './scripts/fetch-virgool-posts.js'
+
+const blogPosts = process.env.NODE_ENV === 'production'
+  ? await fetchVirgoolPosts().catch((error) => {
+    console.warn(`Using saved blog posts: ${error.message}`)
+    return fallbackPosts
+  })
+  : fallbackPosts
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-04-01',
+
+  appConfig: { blogPosts },
 
   site: {
     url: 'https://yrlp.ir',

@@ -2,14 +2,13 @@
   <div class="blog-container default-margin" :style="{ direction: `${changeDirection(activeLang)}` }">
     <h1 class="title">{{ $t("blog") }}</h1>
     <div class="blog-cards">
-      <BlogCard class="blogCard" v-for="blog in blogs" :key="blog.id" :blog="blog" />
+      <BlogCard class="blogCard" v-for="blog in blogs" :key="blog.link" :blog="blog" />
     </div>
   </div>
 </template>
 
 <script>
 import BlogCard from "~/components/widgets/BlogCard.vue";
-import blogs from "~/data/blogs.json";
 
 export default {
   name: "Blog",
@@ -18,19 +17,16 @@ export default {
     const { changeDirection } = useDirection()
     const i18n = useI18n()
 
-    useSiteSeo('blog')
+    const blogs = useBlogPosts()
+    useSiteSeo('blog', blogs)
 
     return {
       changeDirection,
       activeLang: computed(() => i18n.locale.value),
+      blogs,
     }
   },
 
-  data() {
-    return {
-      blogs,
-    };
-  },
 };
 </script>
 

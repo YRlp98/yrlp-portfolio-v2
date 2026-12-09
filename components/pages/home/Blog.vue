@@ -5,7 +5,7 @@
     </h2>
     <div class="blog">
       <div class="blog-cards">
-        <BlogCard class="blogCard" v-for="blog in blogs" :key="blog.id" :blog="blog" />
+        <BlogCard class="blogCard" v-for="blog in blogs" :key="blog.link" :blog="blog" />
       </div>
       <div>
         <TextOnlyButton :text="$t('viewAll')" link="/blog" class="textOnlyButton" />
@@ -21,8 +21,6 @@ import BlogCard from "../../widgets/BlogCard.vue";
 import TitleBackground from "../../../components/backgrounds/TitleBackground.vue";
 import TextOnlyButton from "../../widgets/TextOnlyButton.vue";
 
-import blogs from "~/data/blogs.json";
-
 export default {
   name: "Blog",
   components: {
@@ -33,15 +31,12 @@ export default {
   setup() {
     const { changeAlign } = useDirection()
     const i18n = useI18n()
+    const posts = useBlogPosts()
     return {
       changeAlign,
       activeLang: computed(() => i18n.locale.value),
+      blogs: computed(() => posts.value.slice(0, 3)),
     }
-  },
-  data() {
-    return {
-      blogs: blogs.slice(0, 3),
-    };
   },
 };
 </script>

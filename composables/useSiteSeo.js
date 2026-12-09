@@ -1,4 +1,5 @@
 import { profileImage, siteUrl } from '~/utils/site'
+import { localizeBlogPost } from '~/utils/localize-blog-post.js'
 
 const seoContent = {
   home: {
@@ -44,7 +45,7 @@ const keywords = {
   fa: 'YRlp, YRlp98, YR, Y.R, یوسف, روشندل, یوسف روشندل, توسعه‌دهنده, طراح, توسعه‌دهنده فرانت‌اند, برنامه‌نویس فرانت‌اند, توسعه‌دهنده وب, طراح وب, طراح UI/UX, برنامه‌نویس جاوااسکریپت, برنامه‌نویس Vue.js, برنامه‌نویس Nuxt.js, برنامه‌نویس Node.js, مهندس نرم‌افزار, طراحی وب واکنش‌گرا, نمونه کار, رزومه برنامه‌نویس, توسعه‌دهنده ایران, توسعه‌دهنده اراک',
 }
 
-export const useSiteSeo = (page) => {
+export const useSiteSeo = (page, blogPosts) => {
   const route = useRoute()
   const { locale, t } = useI18n()
   const currentLocale = computed(() => (locale.value === 'en' ? 'en' : 'fa'))
@@ -56,6 +57,12 @@ export const useSiteSeo = (page) => {
   const englishUrl = computed(() => `${siteUrl}/en${canonicalPath.value === '/' ? '' : canonicalPath.value}`)
   const farsiUrl = computed(() => `${siteUrl}${canonicalPath.value}`)
   const canonicalUrl = computed(() => currentLocale.value === 'en' ? englishUrl.value : farsiUrl.value)
+  const blogCover = computed(() => {
+    const post = blogPosts?.value.find(post => post.image)
+    return post && localizeBlogPost(post, currentLocale.value)
+  })
+  const previewUrl = computed(() => blogCover.value?.image ?? profileImage.url)
+  const previewAlt = computed(() => blogCover.value?.alt || t('profileImageAlt'))
 
   useHead(() => ({
     title: currentContent.value.title,
@@ -74,17 +81,19 @@ export const useSiteSeo = (page) => {
       { property: 'og:site_name', content: 'YRlp | Yousef Roshandel' },
       { property: 'og:locale', content: currentLocale.value === 'en' ? 'en_US' : 'fa_IR' },
       { property: 'og:locale:alternate', content: currentLocale.value === 'en' ? 'fa_IR' : 'en_US' },
-      { property: 'og:image', content: profileImage.url },
-      { property: 'og:image:type', content: 'image/webp' },
-      { property: 'og:image:width', content: String(profileImage.width) },
-      { property: 'og:image:height', content: String(profileImage.height) },
-      { property: 'og:image:alt', content: t('profileImageAlt') },
-      { name: 'twitter:card', content: 'summary' },
+      { property: 'og:image', content: previewUrl.value },
+      ...(!blogCover.value ? [
+        { property: 'og:image:type', content: 'image/webp' },
+        { property: 'og:image:width', content: String(profileImage.width) },
+        { property: 'og:image:height', content: String(profileImage.height) },
+      ] : []),
+      { property: 'og:image:alt', content: previewAlt.value },
+      { name: 'twitter:card', content: blogCover.value ? 'summary_large_image' : 'summary' },
       { name: 'twitter:title', content: currentContent.value.title },
       { name: 'twitter:description', content: currentContent.value.description },
       { name: 'twitter:creator', content: '@YRlp98' },
-      { name: 'twitter:image', content: profileImage.url },
-      { name: 'twitter:image:alt', content: t('profileImageAlt') },
+      { name: 'twitter:image', content: previewUrl.value },
+      { name: 'twitter:image:alt', content: previewAlt.value },
     ],
     link: [
       { rel: 'canonical', href: canonicalUrl.value },
@@ -105,7 +114,7 @@ export const useSiteSeo = (page) => {
           description: currentContent.value.description,
           inLanguage: currentLocale.value,
           isPartOf: { '@id': `${siteUrl}/#website` },
-          primaryImageOfPage: { '@id': profileImage['@id'] },
+          primaryImageOfPage: blogCover.value?.image ?? { '@id': profileImage['@id'] },
           ...(page === 'home'
             ? { mainEntity: { '@id': `${siteUrl}/#person` } }
             : { about: { '@id': `${siteUrl}/#person` } }),
