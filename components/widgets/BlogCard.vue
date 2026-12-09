@@ -5,6 +5,18 @@
       <div class="blogCard-info">
         <h2>{{ blog.title }}</h2>
         <p>{{ blog.description }}</p>
+        <div v-if="blog.likeCount != null || blog.commentCount != null" class="blogCard-stats">
+          <span v-if="blog.likeCount != null" role="img"
+            :aria-label="$t('blogLikeCount', { count: $n(blog.likeCount) }, blog.likeCount)">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            <span aria-hidden="true">{{ $n(blog.likeCount) }}</span>
+          </span>
+          <span v-if="blog.commentCount != null" role="img"
+            :aria-label="$t('blogCommentCount', { count: $n(blog.commentCount) }, blog.commentCount)">
+            <i class="fa-solid fa-comment" aria-hidden="true"></i>
+            <span aria-hidden="true">{{ $n(blog.commentCount) }}</span>
+          </span>
+        </div>
       </div>
     </div>
   </a>
@@ -26,7 +38,6 @@ export default {
 .blogCard-container {
   position: relative;
   width: 100%;
-  height: 400px;
   box-sizing: border-box;
   border-radius: 5px;
   background: transparent;
@@ -44,7 +55,12 @@ export default {
   }
 
   .blogCard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
     img {
+      flex: none;
       width: 100%;
       height: 225px;
       object-fit: cover;
@@ -52,6 +68,9 @@ export default {
     }
 
     .blogCard-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       width: 100%;
       box-sizing: border-box;
       padding: 20px 20px;
@@ -83,6 +102,27 @@ export default {
         overflow: hidden;
         max-width: 90%;
         direction: rtl;
+      }
+    }
+
+    .blogCard-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+      margin-block-start: auto;
+      padding-block-start: 1.5rem;
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+
+      > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+
+        > span {
+          line-height: 1;
+          text-box: trim-both cap alphabetic;
+        }
       }
     }
   }

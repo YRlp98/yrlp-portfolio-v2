@@ -36,6 +36,8 @@
   "skills": "Skills",
   "projects": "Projects",
   "blog": "Blog",
+  "blogLikeCount": "{count} like | {count} likes",
+  "blogCommentCount": "{count} comment | {count} comments",
   "loading": "Loading",
   "viewAll": "View all",
   "show": "Show",

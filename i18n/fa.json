@@ -36,6 +36,8 @@
   "skills": "مهارت‌ها",
   "projects": "پروژه‌ها",
   "blog": "بلاگ",
+  "blogLikeCount": "{count} پسند",
+  "blogCommentCount": "{count} دیدگاه",
   "loading": "در حال بارگذاری",
   "viewAll": "مشاهده همه",
   "show": "نمایش",
