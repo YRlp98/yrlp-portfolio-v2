@@ -1,4 +1,5 @@
 import { profileImage, siteUrl } from '~/utils/site'
+import { localizeBlogPost } from '~/utils/localize-blog-post.js'
 
 const seoContent = {
   home: {
@@ -56,7 +57,10 @@ export const useSiteSeo = (page, blogPosts) => {
   const englishUrl = computed(() => `${siteUrl}/en${canonicalPath.value === '/' ? '' : canonicalPath.value}`)
   const farsiUrl = computed(() => `${siteUrl}${canonicalPath.value}`)
   const canonicalUrl = computed(() => currentLocale.value === 'en' ? englishUrl.value : farsiUrl.value)
-  const blogCover = computed(() => blogPosts?.value.find(post => post.image))
+  const blogCover = computed(() => {
+    const post = blogPosts?.value.find(post => post.image)
+    return post && localizeBlogPost(post, currentLocale.value)
+  })
   const previewUrl = computed(() => blogCover.value?.image ?? profileImage.url)
   const previewAlt = computed(() => blogCover.value?.alt || t('profileImageAlt'))
 

@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useBlogPosts } from '../composables/useBlogPosts.js'
 import fallbackPosts from '../data/blogs.json'
 import { fetchVirgoolPosts } from '../scripts/fetch-virgool-posts.js'
+import { blogArticleLink, localizeBlogPost } from '../utils/localize-blog-post.js'
 
 let mounted
 let fetchProfile
@@ -115,4 +116,32 @@ it('fetches all Virgool pages for prerendering and keeps their covers and counts
     { title: 'پست جدید', image: 'https://files.virgool.ir/upload/new.png', likeCount: 2, commentCount: 0 },
     { title: 'پست قبلی', image: '' },
   ])
+})
+
+it('localizes a known preview without changing its Persian source', () => {
+  const post = fallbackPosts[0]
+  expect(localizeBlogPost(post, 'en')).toMatchObject({
+    title: 'Node.js Best Practices: A Guide for Developers',
+    alt: 'Node.js Best Practices: A Guide for Developers',
+    language: 'en',
+  })
+  expect(localizeBlogPost(post, 'fa')).toEqual({ ...post, language: 'fa' })
+})
+
+it('keeps an untranslated preview in Persian while offering an English article', () => {
+  const post = {
+    title: 'پست جدید',
+    description: 'خلاصهٔ پست',
+    link: 'https://virgool.ir/@YRlp98/پست-جدید-abcdefghijkl',
+  }
+  expect(localizeBlogPost(post, 'en')).toEqual({ ...post, language: 'fa' })
+  expect(blogArticleLink(post.link, 'fa')).toBe(post.link)
+
+  const translatedLink = new URL(blogArticleLink(post.link, 'en'))
+  expect(translatedLink.origin).toBe('https://translate.google.com')
+  expect(Object.fromEntries(translatedLink.searchParams)).toEqual({
+    sl: 'fa',
+    tl: 'en',
+    u: new URL(post.link).href,
+  })
 })

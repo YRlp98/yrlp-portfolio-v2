@@ -1,10 +1,10 @@
 <template>
-  <a :href="blog.link" target="_blank" rel="noopener noreferrer" class="blogCard-container">
+  <a :href="articleLink" target="_blank" rel="noopener noreferrer" class="blogCard-container">
     <div class="blogCard">
-      <AppImage :src="blog.image" :alt="blog.alt" loading="lazy" decoding="async" />
+      <AppImage :src="blog.image" :alt="blogText.alt" :lang="blogText.language" loading="lazy" decoding="async" />
       <div class="blogCard-info">
-        <h2>{{ blog.title }}</h2>
-        <p>{{ blog.description }}</p>
+        <h2 :lang="blogText.language" :dir="textDirection">{{ blogText.title }}</h2>
+        <p :lang="blogText.language" :dir="textDirection">{{ blogText.description }}</p>
         <div v-if="blog.likeCount != null || blog.commentCount != null" class="blogCard-stats">
           <span v-if="blog.likeCount != null" role="img"
             :aria-label="$t('blogLikeCount', { count: $n(blog.likeCount) }, blog.likeCount)">
@@ -23,6 +23,8 @@
 </template>
 
 <script>
+import { blogArticleLink, localizeBlogPost } from "~/utils/localize-blog-post.js";
+
 export default {
   name: "BlogCard",
   props: {
@@ -30,6 +32,14 @@ export default {
       type: Object,
       required: true,
     },
+  },
+  setup(props) {
+    const { locale } = useI18n();
+    const articleLink = computed(() => blogArticleLink(props.blog.link, locale.value));
+    const blogText = computed(() => localizeBlogPost(props.blog, locale.value));
+    const textDirection = computed(() => blogText.value.language === "fa" ? "rtl" : "ltr");
+
+    return { articleLink, blogText, textDirection };
   },
 };
 </script>
@@ -74,8 +84,12 @@ export default {
       width: 100%;
       box-sizing: border-box;
       padding: 20px 20px;
-      text-align: right;
       z-index: 9;
+
+      h2,
+      p {
+        text-align: start;
+      }
 
       h2 {
         color: var(--color-text);
@@ -87,7 +101,6 @@ export default {
         text-overflow: ellipsis;
         overflow: hidden;
         max-width: 90%;
-        direction: rtl;
       }
 
       p {
@@ -101,7 +114,6 @@ export default {
         text-overflow: ellipsis;
         overflow: hidden;
         max-width: 90%;
-        direction: rtl;
       }
     }
 
