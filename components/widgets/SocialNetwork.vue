@@ -1,9 +1,9 @@
 <template>
   <div class="socialNetwork-container">
     <div class="items">
-      <a href="https://www.linkedin.com/in/yrlp98/" target="_blank" rel="me noopener noreferrer">
+      <a :href="profileLinks.linkedin" target="_blank" rel="me noopener noreferrer">
         <AppImage src="/icons/linkedin.svg" :alt="$t('socialProfileAlt', { network: 'LinkedIn' })" /></a>
-      <a href="https://github.com/YRlp98" target="_blank" rel="me noopener noreferrer">
+      <a :href="profileLinks.github" target="_blank" rel="me noopener noreferrer">
         <AppImage src="/icons/github.svg" :alt="$t('socialProfileAlt', { network: 'GitHub' })" /></a>
       <a href="https://dribbble.com/YRlp98" target="_blank" rel="me noopener noreferrer">
         <AppImage src="/icons/dribbble.svg" :alt="$t('socialProfileAlt', { network: 'Dribbble' })" /></a>
@@ -30,8 +30,13 @@
 </template>
 
 <script>
+import { profileLinks } from "~/utils/site";
+
 export default {
   name: "SocialNetwork",
+  setup() {
+    return { profileLinks };
+  },
 };
 </script>
 

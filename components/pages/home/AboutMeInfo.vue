@@ -8,7 +8,7 @@
       <a class="item" href="https://en.wikipedia.org/wiki/Iran" target="_blank">
         <AppImage src="/icons/location.svg" alt="Location" />
         {{ $t("iran") }}</a>
-      <a class="item" href="mailto: hello@yrlp.ir" target="_blank">
+      <a class="item" :href="`mailto:${$t('emailAddress')}`" target="_blank">
         <AppImage src="/icons/email.svg" alt="Email" />
         {{ $t("emailAddress") }}</a>
       <a class="item" href="https://t.me/YRlp98" target="_blank">

@@ -77,7 +77,7 @@
       inline-size: auto;
       margin-block: 1.25rem;
     }
-    :is(.firstColumn, .secondColumn, .iconListCard-container, .imageListCard-container,
+    :is(.education-column, .iconListCard-container, .imageListCard-container,
       .titleSubCard-container, .titleSubCard, .descriptiont) {
       display: block;
       container-type: normal;
@@ -160,7 +160,9 @@ html[data-locale="fa"] { --reading-direction: rtl; }
   html:root, html body { overflow: visible !important; background: white; }
   body { color: var(--color-text); }
   .navbar-container, .hamburger-menu, .footer-container, .skip-link,
-  nuxt-devtools-frame, .app-loader, .skill-help, .textOnlyButton, .filter { display: none !important; }
+  nuxt-devtools-frame, .app-loader, .skill-help, .textOnlyButton, .filter,
+  #main-content .index-container > :not(.portfolio-cv),
+  #main-content:has(> .index-container) > .print-source { display: none !important; }
 
   @include reading-layout;
 

@@ -12,7 +12,14 @@
   "reading": "مطالعه",
   "readingMode": "حالت مطالعه",
   "savePdf": "ذخیره به‌صورت PDF",
+  "cv": {
+    "profile": "معرفی"
+  },
+  "profileRole": "توسعه‌دهنده فرانت‌اند و طراح رابط و تجربه کاربری",
   "language": "زبان",
+  "languages": "زبان‌ها",
+  "softwareEngineering": "مهندسی نرم‌افزار",
+  "listSeparator": "، ",
   "iran": "ایران",
   "emailAddress": "hello{'@'}yrlp.ir",
   "telegramId": "YRlp98{'@'}",
@@ -23,7 +30,7 @@
   "fewzed": "فیوزد",
   "fewzedDesc": "توسعه نرم‌افزارهای ایمنی و خدمات بزرگراه",
   "xeniac": "زنیاک",
-  "xeniacDesc": "تیم طراحی و توسعه نرم‌فزار",
+  "xeniacDesc": "تیم طراحی و توسعه نرم‌افزار",
   "samArea": "سام‌آرنا",
   "samAreaDesc": "وب‌سایت خبری و رام‌سنتر سامسونگ",
   "toranji": "ترنجی",

@@ -13,7 +13,7 @@
 </template>
 
 <script>
-import { profileImage, siteUrl } from "~/utils/site";
+import { profileImage, profileLinks, siteUrl } from "~/utils/site";
 import NavbarMobile from "~/components/NavbarMobile.vue";
 import Navbar from "~/components/Navbar.vue";
 import Footer from "~/components/Footer.vue";
@@ -25,7 +25,7 @@ export default {
     Footer,
   },
   setup() {
-    const { locale } = useI18n();
+    const { locale, t } = useI18n();
     const { readingMode } = useReadingMode();
 
     useHead(() => ({
@@ -47,7 +47,7 @@ export default {
             alternateName: ['یوسف روشندل', 'YRlp', 'YRlp98', 'YR', 'Y.R'],
             url: `${siteUrl}/`,
             image: profileImage,
-            jobTitle: 'Front-End Developer and UI/UX Designer',
+            jobTitle: t('profileRole'),
             knowsAbout: [
               'Front-end development',
               'Web development',
@@ -61,8 +61,8 @@ export default {
               'Software engineering',
             ],
             sameAs: [
-              'https://www.linkedin.com/in/yrlp98/',
-              'https://github.com/YRlp98',
+              profileLinks.linkedin,
+              profileLinks.github,
               'https://dribbble.com/YRlp98',
               'https://www.behance.net/yrlp98',
               'https://unsplash.com/@yrlp98',

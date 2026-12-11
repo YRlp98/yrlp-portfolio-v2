@@ -20,6 +20,7 @@
 		<div class="blog-container">
 			<Blog />
 		</div>
+		<PortfolioCv />
 	</div>
 </template>
 
@@ -32,6 +33,7 @@ import TitleBackground from "../components/backgrounds/TitleBackground.vue";
 import Skills from "../components/pages/home/Skills.vue";
 import Projects from "../components/pages/home/Projects";
 import Blog from "../components/pages/home/Blog.vue";
+import PortfolioCv from "../components/pages/home/PortfolioCv.vue";
 
 export default {
 	setup() {
@@ -47,6 +49,7 @@ export default {
 		Skills,
 		Projects,
 		Blog,
+		PortfolioCv,
 	},
 
 	mounted() {

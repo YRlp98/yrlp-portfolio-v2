@@ -1,5 +1,10 @@
 export const siteUrl = 'https://yrlp.ir'
 
+export const profileLinks = {
+  linkedin: 'https://www.linkedin.com/in/yrlp98/',
+  github: 'https://github.com/YRlp98',
+}
+
 export const profileImage = {
   '@type': 'ImageObject',
   '@id': `${siteUrl}/#profile-image`,
