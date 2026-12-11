@@ -3,13 +3,9 @@
     <div class="education">
       <HomeTitle :title="$t('education')" />
       <div class="education-carts">
-        <div class="firstColumn">
-          <IconListCard class="iconListCard" :title="$t('homePageEducationAssociate')"
-            :description="$t('homePageEducationAssociateDate')" link="https://mkz.tvu.ac.ir/" />
-        </div>
-        <div class="secondColumn">
-          <IconListCard class="iconListCard" :title="$t('homePageEducationBachelor')"
-            :description="$t('homePageEducationBachelorDate')" link="https://mkz.tvu.ac.ir/" />
+        <div v-for="degree in education" :key="degree.title" class="education-column">
+          <IconListCard class="iconListCard" :title="$t(degree.title)"
+            :description="$t(degree.dates)" :link="degree.link" />
         </div>
       </div>
     </div>
@@ -17,16 +13,18 @@
 </template>
 
 <script>
+import { education } from "~/data/education";
 import HomeTitle from "./HomeTitle.vue";
-import TitleSubCard from "~/components/widgets/TitleSubCard.vue";
 import IconListCard from "~/components/widgets/IconListCard.vue";
 
 export default {
   name: "Education",
   components: {
     HomeTitle,
-    TitleSubCard,
     IconListCard,
+  },
+  setup() {
+    return { education: [...education].reverse() };
   },
 };
 </script>
@@ -55,8 +53,7 @@ export default {
       flex-direction: row-reverse;
       gap: 40px;
 
-      .firstColumn,
-      .secondColumn {
+      .education-column {
         display: flex;
         flex-direction: column;
         flex: 1 1 0;

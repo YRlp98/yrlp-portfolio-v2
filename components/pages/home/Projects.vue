@@ -1,9 +1,9 @@
 <template>
   <div class="projects-container" id="homeProjects">
-    <h2 :style="{ textAlign: `${changeAlign(activeLang)}` }">
+    <h2 class="default-margin" :style="{ textAlign: `${changeAlign(activeLang)}` }">
       {{ $t("projects") }}
     </h2>
-    <div class="projects">
+    <div class="projects default-margin">
       <div class="projects-cards">
         <ProjectCard class="projectCard" v-for="project in projects" :key="project.id" :project="project" />
       </div>
@@ -11,7 +11,7 @@
         <TextOnlyButton :text="$t('viewAll')" link="/projects" class="textOnlyButton" />
       </div>
     </div>
-    <TitleBackground title="Projects" class="titleBackground" />
+    <TitleBackground title="Projects" class="titleBackground" vertical />
   </div>
 </template>
 
@@ -88,21 +88,6 @@ export default {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
-  }
-
-  .titleBackground {
-    z-index: 1;
-    left: -1.25rem;
-    top: -4rem;
-    transform: rotate(-90deg) translateX(-100%);
-    transform-origin: top left;
-  }
-}
-
-@media (min-width: 90rem) {
-  .projects-container .titleBackground {
-    left: -7.5rem;
-    top: 1.25rem;
   }
 }
 </style>

@@ -12,7 +12,7 @@
 		</p>
 		<AboutMeInfo class="aboutMeInfo" />
 		<SocialNetwork class="socialNetwork" />
-		<TitleBackground class="titleBackground" title="about me" />
+		<TitleBackground class="titleBackground titleBackground--mobile-vertical" title="about me" />
 	</div>
 </template>
 
@@ -128,6 +128,7 @@ export default {
 
 <style lang="scss" scoped>
 .aboutMe-container {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	direction: rtl;
@@ -176,17 +177,15 @@ export default {
 	}
 
 	.titleBackground {
-		left: -200px;
-		top: 230px;
-		transform: rotate(-90deg);
+		left: 0;
+		top: 40px;
+		transform-origin: top left;
 	}
 }
 
 // Tablet
 @include mediaQueryMin("md") {
 	.aboutMe-container {
-		position: relative;
-
 		.aboutMe-title {
 			position: absolute;
 			top: 40px;
@@ -206,12 +205,6 @@ export default {
 		.socialNetwork {
 			z-index: 99;
 			margin-top: 80px;
-		}
-
-		.titleBackground {
-			top: 40px;
-			left: 0;
-			transform: rotate(0deg);
 		}
 	}
 }

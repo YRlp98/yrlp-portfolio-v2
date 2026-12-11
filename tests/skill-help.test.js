@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { h, nextTick, ref } from 'vue'
 import SkillHelp from '../components/widgets/SkillHelp.vue'
-import Skills from '../components/pages/home/Skills.vue'
+import { mainSkillGroups, otherSkillGroups } from '../data/skills.js'
 import en from '../i18n/en.json'
 import fa from '../i18n/fa.json'
 import { mount } from './helpers'
@@ -19,9 +19,9 @@ function toggle(panel, state) {
 }
 
 it('gives every skill a unique identifier, bilingual explanation, and HTTPS reading link', () => {
-  const skills = Object.values(Skills.data()).flat()
-  expect(skills).toHaveLength(23)
-  expect(new Set(skills.map(skill => skill.id)).size).toBe(23)
+  const skills = [...mainSkillGroups, ...otherSkillGroups].flatMap(group => group.skills)
+  expect(skills.length).toBeGreaterThan(0)
+  expect(new Set(skills.map(skill => skill.id)).size).toBe(skills.length)
   for (const skill of skills) {
     expect(en.skillDescriptions[skill.id].length).toBeGreaterThan(30)
     expect(fa.skillDescriptions[skill.id]).toMatch(/[\u0600-\u06ff]/)

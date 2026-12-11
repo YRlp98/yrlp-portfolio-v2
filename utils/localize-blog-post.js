@@ -1,13 +1,19 @@
 import englishPreviews from '../data/blogs.en.json'
+import farsiPreviews from '../data/blogs.fa.json'
 import { virgoolPostLink } from './virgool.js'
 
 export function localizeBlogPost(post, locale) {
   const id = post.link?.match(/-([a-z0-9]{12})$/)?.[1]
-  const preview = locale === 'en' ? englishPreviews[id] : undefined
+  const english = locale === 'en' ? englishPreviews[id] : undefined
+  if (english) {
+    return { ...post, ...english, alt: post.image ? english.title : '', language: 'en' }
+  }
 
-  if (!preview) return { ...post, language: 'fa' }
+  const farsi = farsiPreviews[id]
+  if (!farsi) return { ...post, language: 'fa' }
 
-  return { ...post, ...preview, alt: post.image ? preview.title : '', language: 'en' }
+  const alt = farsi.title && post.alt === post.title ? farsi.title : post.alt
+  return { ...post, ...farsi, alt, language: 'fa' }
 }
 
 export function blogArticleLink(link, locale) {

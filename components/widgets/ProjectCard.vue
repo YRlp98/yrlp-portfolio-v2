@@ -4,8 +4,8 @@
     <div class="projectCard-info">
       <h2>{{ project.title }}</h2>
       <div class="projectCard-tags">
-        <div class="tags" v-for="tag in project.tags" :style="{ backgroundColor: tag.color }" :key="tag">
-          {{ tag.value }}
+        <div class="tags" v-for="tag in project.tags" :style="{ backgroundColor: tag.color }" :key="tag.value">
+          {{ $t(tag.value) }}
         </div>
       </div>
     </div>

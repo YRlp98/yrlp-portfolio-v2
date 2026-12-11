@@ -1,6 +1,7 @@
 import { initialLoaderScript } from './utils/initial-loader.js'
 import fallbackPosts from './data/blogs.json' with { type: 'json' }
 import { fetchVirgoolPosts } from './scripts/fetch-virgool-posts.js'
+import { homeSeoContent } from './utils/site.js'
 
 const blogPosts = process.env.NODE_ENV === 'production'
   ? await fetchVirgoolPosts().catch((error) => {
@@ -22,9 +23,9 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Yousef Roshandel | Front-End Developer & UI/UX Designer',
+      title: homeSeoContent.en.title,
       htmlAttrs: {
-        lang: 'fa',
+        lang: 'en',
         'data-theme': 'dark',
       },
       meta: [
@@ -32,8 +33,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         {
           name: 'description',
-          content:
-            'Yousef Roshandel is a passionate Front-End Developer and UI/UX Designer creating modern, user-friendly websites. یوسف روشندل، توسعه‌دهنده فرانت‌اند و طراح UI/UX با اشتیاق برای خلق تجربه‌های دیجیتال مدرن و کاربرپسند.',
+          content: homeSeoContent.en.description,
         },
         { name: 'format-detection', content: 'telephone=no' },
         // Both tags must exist before the blocking theme script (priority 50) runs.
@@ -42,12 +42,11 @@ export default defineNuxtConfig({
         { name: 'apple-mobile-web-app-title', content: 'YRlp' },
         {
           property: 'og:title',
-          content: 'Yousef Roshandel | Front-End Developer & UI/UX Designer',
+          content: homeSeoContent.en.title,
         },
         {
           property: 'og:description',
-          content:
-            'Yousef Roshandel is a passionate Front-End Developer and UI/UX Designer creating modern, user-friendly websites. یوسف روشندل، توسعه‌دهنده فرانت‌اند و طراح UI/UX با اشتیاق برای خلق تجربه‌های دیجیتال مدرن و کاربرپسند.',
+          content: homeSeoContent.en.description,
         },
         { property: 'og:url', content: 'https://yrlp.ir' },
         { name: 'twitter:card', content: 'summary_large_image' },
@@ -123,7 +122,7 @@ export default defineNuxtConfig({
       { code: 'fa', language: 'fa-IR', name: 'Farsi', file: 'fa.json' },
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
     ],
-    defaultLocale: 'fa',
+    defaultLocale: 'en',
     detectBrowserLanguage: false,
     baseUrl: 'https://yrlp.ir',
     vueI18n: './i18n.config.js',
@@ -135,10 +134,17 @@ export default defineNuxtConfig({
     },
   },
 
+  // Preserve links to the former English URLs, including on static hosting.
+  routeRules: {
+    '/en': { redirect: { to: '/', statusCode: 301 }, prerender: true },
+    '/en/projects': { redirect: { to: '/projects', statusCode: 301 }, prerender: true },
+    '/en/blog': { redirect: { to: '/blog', statusCode: 301 }, prerender: true },
+  },
+
   // The sitemap module discovers page images and language alternatives during generation.
   sitemap: {
     xsl: false,
-    urls: ['/', '/en', '/projects', '/en/projects', '/blog', '/en/blog'],
+    urls: ['/', '/fa', '/projects', '/fa/projects', '/blog', '/fa/blog'],
   },
 
   // Robots (v5+)
