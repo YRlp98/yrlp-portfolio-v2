@@ -1,16 +1,18 @@
 <template>
-	<div class="aboutMe-container" id="homeAboutMe">
-		<h2 class="aboutMe-title" :style="{ textAlign: `${changeAlign(activeLang)}` }">
+	<div class="aboutMe-container" id="homeAboutMe" :dir="changeDirection(activeLang)">
+		<h2 class="aboutMe-title">
 			{{ $t("homePageAboutMe") }}
 		</h2>
-		<div class="aboutMe-avatar">
-			<AppImage src="/images/yousef-roshandel.webp" :alt="$t('profileImageAlt')" width="170" height="170" loading="lazy" decoding="async" />
-			<div class="square"></div>
+		<div class="aboutMe-profile">
+			<div class="aboutMe-avatar">
+				<AppImage src="/images/yousef-roshandel.webp" :alt="$t('profileImageAlt')" width="170" height="170" loading="lazy" decoding="async" />
+				<div class="square"></div>
+			</div>
+			<AboutMeInfo class="aboutMeInfo" />
 		</div>
-		<p class="aboutMe-text" :style="{ direction: `${changeDirection(activeLang)}` }">
+		<p class="aboutMe-text">
 			{{ $t("homePageAboutMeText") }}
 		</p>
-		<AboutMeInfo class="aboutMeInfo" />
 		<SocialNetwork class="socialNetwork" />
 		<TitleBackground class="titleBackground titleBackground--mobile-vertical" title="about me" />
 	</div>
@@ -29,11 +31,10 @@ export default {
 		TitleBackground,
 	},
 	setup() {
-		const { changeDirection, changeAlign } = useDirection()
+		const { changeDirection } = useDirection()
 		const i18n = useI18n()
 		return {
 			changeDirection,
-			changeAlign,
 			activeLang: computed(() => i18n.locale.value),
 		}
 	},
@@ -95,14 +96,14 @@ export default {
 				});
 
 				this.$gsap.from(".socialNetwork", {
-					duration: 2.5,
-					ease: "slow(0.7,0.7,false)",
-					x: 50,
+					duration: 1,
+					ease: "power3.out",
+					opacity: 0,
 					scrollTrigger: {
 						trigger: this.$el,
-						start: "top top",
+						start: "top 80%",
+						end: "top center",
 						scrub: 1,
-						toggleActions: "play none none pause",
 					},
 				});
 
@@ -131,12 +132,16 @@ export default {
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	direction: rtl;
+	text-align: start;
 	z-index: 1;
 
 	.aboutMe-title {
 		font-size: 2.125rem;
 		font-weight: bold;
+	}
+
+	.aboutMe-profile {
+		display: contents;
 	}
 
 	.aboutMe-avatar {
@@ -149,7 +154,7 @@ export default {
 			width: 170px;
 			height: 170px;
 			top: 15px;
-			right: 15px;
+			inset-inline-start: 15px;
 			border: 2px solid var(--green-1);
 			border-radius: 5px;
 		}
@@ -166,45 +171,89 @@ export default {
 		margin-top: 40px;
 		font-size: 1.063rem;
 		line-height: 28px;
+		overflow-wrap: anywhere;
 	}
 
 	.aboutMeInfo {
+		order: 1;
+		inline-size: fit-content;
+		max-inline-size: 100%;
 		margin-top: 40px;
 	}
 
 	.socialNetwork {
-		margin-top: 40px;
+		order: 2;
+		margin-block-start: 3rem;
+
+		:deep(.items) {
+			flex-wrap: wrap;
+			gap: 0.75rem 1.25rem;
+			height: auto;
+
+			a {
+				display: flex;
+				margin: 0;
+			}
+		}
+	}
+
+	&[dir='rtl'] .socialNetwork :deep(.items) {
+		justify-content: flex-end;
 	}
 
 	.titleBackground {
-		left: 0;
+		inset-inline-end: 0;
 		top: 40px;
 		transform-origin: top left;
 	}
+
+	&[dir='ltr'] {
+		.aboutMeInfo {
+			transform: none !important;
+		}
+
+		.titleBackground {
+			transform-origin: top right;
+		}
+	}
 }
 
-// Tablet
 @include mediaQueryMin("md") {
 	.aboutMe-container {
+		display: grid;
+		grid-template-columns: clamp(170px, 24%, 260px) minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		grid-template-areas:
+			"profile title"
+			"profile bio"
+			"profile socials";
+		gap: 1.25rem clamp(2rem, 4vw, 3.125rem);
+		align-items: start;
+		padding-block-start: 40px;
+
 		.aboutMe-title {
-			position: absolute;
-			top: 40px;
-			right: 220px;
-			z-index: 1;
-			margin-right: 90px;
+			grid-area: title;
+		}
+
+		.aboutMe-profile {
+			display: block;
+			grid-area: profile;
 		}
 
 		.aboutMe-text {
-			position: absolute;
-			top: 80px;
-			right: 220px;
-			z-index: 1;
-			margin-right: 90px;
+			grid-area: bio;
 		}
 
 		.socialNetwork {
-			z-index: 99;
-			margin-top: 80px;
+			grid-area: socials;
+			justify-self: start;
+			max-inline-size: 100%;
+			margin-block-start: 1.25rem;
+		}
+
+		.aboutMe-avatar,
+		.aboutMe-text {
+			margin-top: 0;
 		}
 	}
 }

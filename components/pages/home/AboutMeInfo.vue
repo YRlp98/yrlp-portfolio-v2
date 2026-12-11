@@ -30,8 +30,8 @@ export default {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    border-right: 1px solid var(--green-1);
-    padding-right: 20px;
+    border-inline-start: 1px solid var(--green-1);
+    padding-inline-start: 20px;
 
     .item {
       display: inline-flex;
@@ -46,7 +46,7 @@ export default {
       img {
         height: 17px;
         width: 17px;
-        margin-left: 10px;
+        margin-inline-end: 10px;
         filter: var(--icon-monochrome-filter);
       }
 
