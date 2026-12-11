@@ -252,57 +252,8 @@ a {
 
 // English-only layout corrections. Persian keeps the original RTL component rules.
 html[data-locale="en"] {
-    .aboutMe-container .titleBackground {
-        right: 0 !important;
-        left: auto !important;
-        transform-origin: top right;
-    }
-
     .footer-container.is-ltr .socialNetwork-container .titleBackground h2 {
         text-align: right !important;
-    }
-
-    .aboutMe-container .aboutMe-avatar {
-        direction: ltr;
-        text-align: left;
-    }
-
-    .aboutMe-container .aboutMe-avatar .square {
-        right: auto;
-        left: 15px;
-    }
-
-    .aboutMe-container .aboutMeInfo {
-        width: max-content !important;
-        max-width: 100%;
-        margin-right: auto !important;
-        margin-left: 0 !important;
-        transform: none !important;
-    }
-
-    .aboutMe-container>.socialNetwork {
-        width: 100%;
-        margin-right: 0 !important;
-        margin-left: 0 !important;
-        transform: none !important;
-    }
-
-    .aboutMe-container>.socialNetwork .items {
-        width: 100%;
-        justify-content: flex-start !important;
-    }
-
-    .aboutMeInfo-container .items {
-        direction: ltr !important;
-        border-right: 0 !important;
-        border-left: 1px solid var(--green-1) !important;
-        padding-right: 0 !important;
-        padding-left: 20px !important;
-    }
-
-    .aboutMeInfo-container .items .item img {
-        margin-left: 0 !important;
-        margin-right: 10px !important;
     }
 
     .homeTitle-container {
@@ -376,26 +327,6 @@ html[data-locale="en"] {
     }
 
     @include mediaQueryMin("md") {
-        .aboutMe-container .titleBackground {
-            top: 2rem !important;
-        }
-
-        .aboutMe-container .aboutMe-title,
-        .aboutMe-container .aboutMe-text {
-            width: calc(100% - 310px);
-            right: 0 !important;
-            left: auto !important;
-            margin-right: 0 !important;
-            margin-left: 0 !important;
-            text-align: left !important;
-        }
-
-        .aboutMe-container>.socialNetwork {
-            width: calc(100% - 310px);
-            margin-right: 0 !important;
-            margin-left: auto !important;
-        }
-
         .navbar-container .navbar .navbar-items {
             direction: ltr !important;
             order: 1;
