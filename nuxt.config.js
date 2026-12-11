@@ -24,7 +24,7 @@ export default defineNuxtConfig({
     head: {
       title: 'Yousef Roshandel | Front-End Developer & UI/UX Designer',
       htmlAttrs: {
-        lang: 'fa',
+        lang: 'en',
         'data-theme': 'dark',
       },
       meta: [
@@ -123,7 +123,7 @@ export default defineNuxtConfig({
       { code: 'fa', language: 'fa-IR', name: 'Farsi', file: 'fa.json' },
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
     ],
-    defaultLocale: 'fa',
+    defaultLocale: 'en',
     detectBrowserLanguage: false,
     baseUrl: 'https://yrlp.ir',
     vueI18n: './i18n.config.js',
@@ -135,10 +135,17 @@ export default defineNuxtConfig({
     },
   },
 
+  // Preserve links to the former English URLs, including on static hosting.
+  routeRules: {
+    '/en': { redirect: { to: '/', statusCode: 301 }, prerender: true },
+    '/en/projects': { redirect: { to: '/projects', statusCode: 301 }, prerender: true },
+    '/en/blog': { redirect: { to: '/blog', statusCode: 301 }, prerender: true },
+  },
+
   // The sitemap module discovers page images and language alternatives during generation.
   sitemap: {
     xsl: false,
-    urls: ['/', '/en', '/projects', '/en/projects', '/blog', '/en/blog'],
+    urls: ['/', '/fa', '/projects', '/fa/projects', '/blog', '/fa/blog'],
   },
 
   // Robots (v5+)

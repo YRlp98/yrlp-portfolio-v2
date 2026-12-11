@@ -1,3 +1,3 @@
 export default () => ({
-  fallbackLocale: 'fa',
+  fallbackLocale: 'en',
 })

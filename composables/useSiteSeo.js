@@ -47,15 +47,14 @@ const keywords = {
 
 export const useSiteSeo = (page, blogPosts) => {
   const route = useRoute()
+  const routeBaseName = useRouteBaseName()
+  const localePath = useLocalePath()
   const { locale, t } = useI18n()
   const currentLocale = computed(() => (locale.value === 'en' ? 'en' : 'fa'))
   const currentContent = computed(() => seoContent[page][currentLocale.value])
-  const canonicalPath = computed(() => {
-    const path = route.path.replace(/^\/en(?=\/|$)/, '').replace(/\/+$/, '')
-    return path || '/'
-  })
-  const englishUrl = computed(() => `${siteUrl}/en${canonicalPath.value === '/' ? '' : canonicalPath.value}`)
-  const farsiUrl = computed(() => `${siteUrl}${canonicalPath.value}`)
+  const pageRoute = computed(() => ({ name: routeBaseName(route), params: route.params }))
+  const englishUrl = computed(() => `${siteUrl}${localePath(pageRoute.value, 'en')}`)
+  const farsiUrl = computed(() => `${siteUrl}${localePath(pageRoute.value, 'fa')}`)
   const canonicalUrl = computed(() => currentLocale.value === 'en' ? englishUrl.value : farsiUrl.value)
   const blogCover = computed(() => {
     const post = blogPosts?.value.find(post => post.image)
@@ -99,7 +98,7 @@ export const useSiteSeo = (page, blogPosts) => {
       { rel: 'canonical', href: canonicalUrl.value },
       { rel: 'alternate', hreflang: 'fa', href: farsiUrl.value },
       { rel: 'alternate', hreflang: 'en', href: englishUrl.value },
-      { rel: 'alternate', hreflang: 'x-default', href: farsiUrl.value },
+      { rel: 'alternate', hreflang: 'x-default', href: englishUrl.value },
     ],
     script: [
       {
