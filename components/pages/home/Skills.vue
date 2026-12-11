@@ -56,9 +56,7 @@
       </div>
     </div>
     <WaveBackground class="section-wave section-wave--bottom" />
-    <div class="titleBackground-anchor default-margin">
-      <TitleBackground class="titleBackground" title="skills" />
-    </div>
+    <TitleBackground class="titleBackground" title="skills" vertical />
   </div>
 </template>
 
@@ -329,25 +327,8 @@ export default {
     }
   }
 
-  .titleBackground-anchor {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-
-    .titleBackground {
-      z-index: 1;
-      left: -1.25rem;
-      top: 6rem;
-      transform: rotate(-90deg) translateX(-100%);
-      transform-origin: top left;
-    }
-  }
-}
-
-@media (min-width: 90rem) {
-  .skills-container .titleBackground-anchor .titleBackground {
-    left: -7.5rem;
-    top: 16rem;
+  .titleBackground {
+    --title-background-top: clamp(6rem, 13vw, 12rem);
   }
 }
 </style>

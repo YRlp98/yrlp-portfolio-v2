@@ -1,9 +1,9 @@
 <template>
   <div class="blog-container" id="homeBlog">
-    <h2 :style="{ textAlign: `${changeAlign(activeLang)}` }">
+    <h2 class="default-margin" :style="{ textAlign: `${changeAlign(activeLang)}` }">
       {{ $t("blog") }}
     </h2>
-    <div class="blog">
+    <div class="blog default-margin">
       <div class="blog-cards">
         <BlogCard class="blogCard" v-for="blog in blogs" :key="blog.link" :blog="blog" />
       </div>
@@ -11,7 +11,7 @@
         <TextOnlyButton :text="$t('viewAll')" link="/blog" class="textOnlyButton" />
       </div>
     </div>
-    <TitleBackground title="Blog" class="titleBackground" />
+    <TitleBackground title="Blog" class="titleBackground" vertical />
   </div>
 </template>
 
@@ -79,21 +79,6 @@ export default {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
-  }
-
-  .titleBackground {
-    z-index: 1;
-    left: -1.25rem;
-    top: -4rem;
-    transform: rotate(-90deg) translateX(-100%);
-    transform-origin: top left;
-  }
-}
-
-@media (min-width: 90rem) {
-  .blog-container .titleBackground {
-    left: -7.5rem;
-    top: -2rem;
   }
 }
 </style>

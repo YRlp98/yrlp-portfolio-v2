@@ -100,6 +100,7 @@ export default {
     }
 
     .titleBackground {
+      --title-background-font-size: min(6.25rem, calc((100vw - 3.125rem) / 9));
       z-index: 0;
       inset: 0;
       top: 50px;

@@ -7,16 +7,17 @@
 		<div class="default-margin education-container">
 			<Education />
 		</div>
-		<div class="default-margin experience-container">
-			<Experience />
+		<div class="experience-container">
+			<Experience class="default-margin" />
+			<TitleBackground class="titleBackground" title="Experience" vertical />
 		</div>
 		<div class="skills-container">
 			<Skills />
 		</div>
-		<div class="default-margin projects-container">
+		<div class="projects-container">
 			<Projects />
 		</div>
-		<div class="default-margin blog-container">
+		<div class="blog-container">
 			<Blog />
 		</div>
 	</div>
@@ -27,6 +28,7 @@ import HeroSection from "../components/pages/home/HeroSection.vue";
 import AboutMe from "../components/pages/home/AboutMe.vue";
 import Education from "../components/pages/home/Education.vue";
 import Experience from "../components/pages/home/Experience.vue";
+import TitleBackground from "../components/backgrounds/TitleBackground.vue";
 import Skills from "../components/pages/home/Skills.vue";
 import Projects from "../components/pages/home/Projects";
 import Blog from "../components/pages/home/Blog.vue";
@@ -41,6 +43,7 @@ export default {
 		AboutMe,
 		Education,
 		Experience,
+		TitleBackground,
 		Skills,
 		Projects,
 		Blog,
@@ -138,7 +141,13 @@ export default {
 }
 
 .experience-container {
+	position: relative;
+	isolation: isolate;
 	margin-top: 150px;
+
+	.titleBackground {
+		z-index: -1;
+	}
 }
 
 .skills-container {

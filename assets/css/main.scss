@@ -255,15 +255,7 @@ html[data-locale="en"] {
     .aboutMe-container .titleBackground {
         right: 0 !important;
         left: auto !important;
-    }
-
-    .skills-container .titleBackground-anchor .titleBackground,
-    .projects-container .titleBackground,
-    .blog-container .titleBackground {
-        right: -1.25rem !important;
-        left: auto !important;
-        transform-origin: top right !important;
-        transform: rotate(-90deg) translateX(-100%) !important;
+        transform-origin: top right;
     }
 
     .footer-container.is-ltr .socialNetwork-container .titleBackground h2 {
@@ -383,28 +375,9 @@ html[data-locale="en"] {
         direction: ltr !important;
     }
 
-    @media (max-width: 767px) {
-
-        .skills-container .titleBackground-anchor .titleBackground,
-        .projects-container .titleBackground,
-        .blog-container .titleBackground {
-            right: 0 !important;
-            transform: rotate(90deg) translateX(100%) !important;
-        }
-    }
-
     @include mediaQueryMin("md") {
         .aboutMe-container .titleBackground {
             top: 2rem !important;
-        }
-
-        .skills-container .titleBackground-anchor .titleBackground {
-            top: -2rem !important;
-        }
-
-        .projects-container .titleBackground,
-        .blog-container .titleBackground {
-            top: -8rem !important;
         }
 
         .aboutMe-container .aboutMe-title,
@@ -439,27 +412,6 @@ html[data-locale="en"] {
         .experience-container .other {
             right: auto !important;
             left: 50% !important;
-        }
-    }
-
-    @media (min-width: 90rem) {
-
-        .skills-container .titleBackground-anchor .titleBackground,
-        .projects-container .titleBackground,
-        .blog-container .titleBackground {
-            right: -7.5rem !important;
-        }
-
-        .skills-container .titleBackground-anchor .titleBackground {
-            top: -12rem !important;
-        }
-
-        .projects-container .titleBackground {
-            top: -30rem !important;
-        }
-
-        .blog-container .titleBackground {
-            top: -18rem !important;
         }
     }
 }

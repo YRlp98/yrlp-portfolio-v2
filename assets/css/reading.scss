@@ -20,7 +20,7 @@
       text-shadow: none !important;
     }
 
-    :is(.wave, .heroSection-container > section[aria-hidden="true"], .titleBackground, .titleBackground-anchor,
+    :is(.wave, .heroSection-container > section[aria-hidden="true"], .titleBackground,
       .scrollIcon, .square, .icon-background, .iconListCard .icon, .imageListCard .image,
       .projectCard-container > img, .blogCard > img, .socialNetwork, .skillProgress-container > .skillProgress) {
       display: none !important;
@@ -45,6 +45,7 @@
     }
 
     .default-margin { margin-inline: 0; }
+    :is(.projects-container, .blog-container) > .default-margin { width: auto; }
     .index-container > :not(:first-child), .experience + .experience,
     .other-skills-container { margin-block-start: 2.5rem; }
 
