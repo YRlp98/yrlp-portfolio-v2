@@ -10,10 +10,10 @@
         {{ $t("iran") }}</a>
       <a class="item" :href="`mailto:${$t('emailAddress')}`" target="_blank">
         <AppImage src="/icons/email.svg" alt="Email" />
-        {{ $t("emailAddress") }}</a>
+        <bdi dir="ltr">{{ $t("emailAddress") }}</bdi></a>
       <a class="item" href="https://t.me/YRlp98" target="_blank">
         <AppImage src="/icons/telegram.svg" alt="Telegram" />
-        {{ $t("telegramId") }}</a>
+        <bdi dir="ltr">{{ $t("telegramId") }}</bdi></a>
     </div>
   </div>
 </template>

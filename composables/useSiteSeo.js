@@ -1,19 +1,8 @@
-import { profileImage, siteUrl } from '~/utils/site'
+import { homeSeoContent, profileImage, siteUrl } from '~/utils/site'
 import { localizeBlogPost } from '~/utils/localize-blog-post.js'
 
 const seoContent = {
-  home: {
-    en: {
-      title: 'Yousef Roshandel | Front-End Developer & UI/UX Designer',
-      description:
-        'Yousef Roshandel (YRlp / YRlp98) is a front-end developer and UI/UX designer creating modern, accessible web experiences.',
-    },
-    fa: {
-      title: 'یوسف روشندل | توسعه‌دهنده فرانت‌اند و طراح UI/UX',
-      description:
-        'یوسف روشندل (YRlp و YRlp98)، توسعه‌دهنده فرانت‌اند و طراح UI/UX است که تجربه‌های وب مدرن و کاربرپسند خلق می‌کند.',
-    },
-  },
+  home: homeSeoContent,
   projects: {
     en: {
       title: 'Yousef Roshandel Projects | YRlp',
@@ -23,7 +12,7 @@ const seoContent = {
     fa: {
       title: 'پروژه‌های یوسف روشندل | YRlp',
       description:
-        'نمونه پروژه‌های توسعه وب، فرانت‌اند، UI/UX و نرم‌افزار یوسف روشندل (YRlp98) را ببینید.',
+        'نمونه‌کارهای یوسف روشندل (YRlp98) در توسعهٔ وب، فرانت‌اند، طراحی رابط و تجربهٔ کاربری و توسعهٔ نرم‌افزار را ببینید.',
     },
   },
   blog: {
@@ -35,7 +24,7 @@ const seoContent = {
     fa: {
       title: 'بلاگ یوسف روشندل | YRlp',
       description:
-        'مقالات و یادداشت‌های یوسف روشندل درباره توسعه فرانت‌اند، فناوری‌های وب، طراحی UI/UX و نرم‌افزار.',
+        'مقاله‌ها و یادداشت‌های یوسف روشندل دربارهٔ توسعهٔ فرانت‌اند، فناوری‌های وب، طراحی رابط و تجربهٔ کاربری و نرم‌افزار.',
     },
   },
 }
@@ -67,7 +56,7 @@ export const useSiteSeo = (page, blogPosts) => {
     title: currentContent.value.title,
     meta: [
       { name: 'description', content: currentContent.value.description },
-      { name: 'keywords', content: keywords[currentLocale.value] },
+      { name: 'keywords', content: [currentContent.value.keywords, keywords[currentLocale.value]].filter(Boolean).join(', ') },
       { name: 'author', content: 'Yousef Roshandel' },
       { name: 'creator', content: 'Yousef Roshandel' },
       { name: 'publisher', content: 'YRlp' },

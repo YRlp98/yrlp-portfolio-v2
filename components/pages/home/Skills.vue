@@ -7,7 +7,7 @@
       </h2>
       <div class="main-skills">
         <div v-for="group in mainSkillGroups" :key="group.icon" class="skills">
-          <IconTitle class="iconTitle" :color="group.color" :icon="group.icon" :alt="group.iconAlt" :title="group.title" />
+          <IconTitle class="iconTitle" :color="group.color" :icon="group.icon" alt="" :title="$t(group.titleKey)" />
           <SkillProgress class="skillProgress" v-for="skill in group.skills" :key="skill.id" :skill="skill"
             :color="group.color" />
         </div>
@@ -19,11 +19,11 @@
       </h2>
       <div class="other-skills">
         <div v-for="group in otherSkillGroups" :key="group.icon" class="skills">
-          <IconTitle class="iconTitle" :color="group.color" :icon="group.icon" :alt="group.iconAlt" :title="group.title" />
+          <IconTitle class="iconTitle" :color="group.color" :icon="group.icon" alt="" :title="$t(group.titleKey)" />
           <SkillSimple class="skillSimple" v-for="skill in group.skills" :key="skill.id" :skill="skill" />
         </div>
         <div class="skills">
-          <IconTitle class="iconTitle" color="#279BDD" icon="language" alt="languages" title="languages" />
+          <IconTitle class="iconTitle" color="#279BDD" icon="language" alt="" :title="$t('languages')" />
           <div v-for="(language, index) in languageSkills" :key="language.title" class="languages"
             :class="{ lanMargin: index === 0 }">
             <h4>. {{ language.title }}</h4>

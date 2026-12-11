@@ -1,9 +1,7 @@
 export const mainSkillGroups = [
   {
-    title: 'Web',
     titleKey: 'Web',
     icon: 'web',
-    iconAlt: 'web',
     color: '#a0d039',
     skills: [
       { id: 'html', title: 'HTML', width: '90', link: 'https://developer.mozilla.org/en-US/docs/Web/HTML' },
@@ -16,10 +14,8 @@ export const mainSkillGroups = [
     ],
   },
   {
-    title: 'UI/UX Design',
-    titleKey: 'Designing',
+    titleKey: 'uiUxDesign',
     icon: 'uiux',
-    iconAlt: 'UI/UX Design',
     color: '#65d7bb',
     skills: [
       { id: 'figma', title: 'Figma', width: '90', link: 'https://help.figma.com/hc/en-us/articles/14563969806359-What-is-Figma' },
@@ -33,10 +29,8 @@ export const mainSkillGroups = [
 
 export const otherSkillGroups = [
   {
-    title: 'Software engineering',
     titleKey: 'softwareEngineering',
     icon: 'software_engineering',
-    iconAlt: 'Software engineering',
     color: '#a98ff3',
     skills: [
       { id: 'agile', title: 'Agile', link: 'https://agilemanifesto.org/' },
@@ -44,10 +38,8 @@ export const otherSkillGroups = [
     ],
   },
   {
-    title: 'Mobile',
     titleKey: 'Mobile',
     icon: 'mobile',
-    iconAlt: 'Mobile',
     color: '#E5D64C',
     skills: [
       { id: 'flutter', title: 'Flutter', link: 'https://docs.flutter.dev/' },
@@ -57,10 +49,8 @@ export const otherSkillGroups = [
     ],
   },
   {
-    title: 'Others',
     titleKey: 'Others',
     icon: 'others',
-    iconAlt: 'Others',
     color: '#FF4E4E',
     skills: [
       { id: 'git', title: 'Git', link: 'https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control' },

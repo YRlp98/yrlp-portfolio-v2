@@ -118,14 +118,25 @@ it('fetches all Virgool pages for prerendering and keeps their covers and counts
   ])
 })
 
-it('localizes a known preview without changing its Persian source', () => {
+it('uses proofread previews while preserving the original post and metadata', () => {
   const post = fallbackPosts[0]
   expect(localizeBlogPost(post, 'en')).toMatchObject({
     title: 'Node.js Best Practices: A Guide for Developers',
     alt: 'Node.js Best Practices: A Guide for Developers',
     language: 'en',
   })
-  expect(localizeBlogPost(post, 'fa')).toEqual({ ...post, language: 'fa' })
+  expect(localizeBlogPost(post, 'fa')).toEqual({
+    ...post,
+    description: 'روش‌های کاربردی برای استفادهٔ بهتر از Node.js و ساخت برنامه‌های وب سریع و مقیاس‌پذیر.',
+    language: 'fa',
+  })
+  expect(post.description).toContain('وب اسکرپینگ')
+
+  const flutterPost = fallbackPosts[2]
+  const localized = localizeBlogPost(flutterPost, 'fa')
+  expect(localized.title).toBe('نقشهٔ راهی برای تبدیل شدن به یک توسعه‌دهندهٔ فلاتر')
+  expect(localized.alt).toBe(localized.title)
+  expect(localized.link).toBe(flutterPost.link)
 })
 
 it('keeps an untranslated preview in Persian while offering an English article', () => {

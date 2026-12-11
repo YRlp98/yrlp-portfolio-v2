@@ -1,5 +1,18 @@
 export const siteUrl = 'https://yrlp.ir'
 
+export const homeSeoContent = {
+  en: {
+    title: 'Yousef Roshandel | CV & Portfolio',
+    description: 'View Yousef Roshandel’s résumé and portfolio in front-end development and UI/UX design. Explore his experience, skills, and projects, or save his CV as a PDF.',
+    keywords: 'Yousef Roshandel CV, Yousef Roshandel resume, Yousef Roshandel résumé',
+  },
+  fa: {
+    title: 'یوسف روشندل | رزومه و نمونه‌کارها',
+    description: 'رزومه و نمونه‌کارهای یوسف روشندل، توسعه‌دهندهٔ فرانت‌اند و طراح رابط و تجربهٔ کاربری. سوابق کاری، مهارت‌ها و پروژه‌ها را ببینید و رزومه را به‌صورت PDF ذخیره کنید.',
+    keywords: 'رزومه یوسف روشندل, رزومهٔ یوسف روشندل',
+  },
+}
+
 export const profileLinks = {
   linkedin: 'https://www.linkedin.com/in/yrlp98/',
   github: 'https://github.com/YRlp98',
