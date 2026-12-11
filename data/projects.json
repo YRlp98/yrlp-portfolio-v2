@@ -69,7 +69,7 @@
     },
     {
         "title": "YRlp's website",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.co/storage/v1/object/sign/yrlp-storage/Images/yrlp_website_ss1-min.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL3lybHBfd2Vic2l0ZV9zczEtbWluLnBuZyIsImlhdCI6MTY0ODU3Njk2NSwiZXhwIjoxOTYzOTM2OTY1fQ.EVUXCyQh8qEJypKTrTzQ9v0r3HJWLzYD9sd1a8b0Eq0",
+        "image": "/images/projects/yrlp-website-ss1-min.png",
         "alt": "YRlp's website",
         "link": "https://github.com/YRlp98/yrlp-portfolio-v2",
         "tags": [
@@ -85,7 +85,7 @@
     },
     {
         "title": "Weather App Website",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.in/storage/v1/object/sign/yrlp-storage/Images/weather_app_website.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL3dlYXRoZXJfYXBwX3dlYnNpdGUucG5nIiwiaWF0IjoxNjQ3NzAyMDIxLCJleHAiOjE5NjMwNjIwMjF9.DFXZVl-jfMFJpXsFCubc-aBusmqBTQShfkPqQeMA0C4",
+        "image": "/images/projects/weather-app-website.png",
         "alt": "Weather App Website",
         "link": "https://github.com/YRlp98/weather_app_website",
         "tags": [
@@ -97,7 +97,7 @@
     },
     {
         "title": "Video Browser",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.co/storage/v1/object/sign/yrlp-storage/Images/video-browser-min.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL3ZpZGVvLWJyb3dzZXItbWluLnBuZyIsImlhdCI6MTY0ODU3NjUyNCwiZXhwIjoxOTYzOTM2NTI0fQ._WzoMR1UgVJV9xFmlLOpGdyxWdAcatTfnb0eQFjQ-Kg",
+        "image": "/images/projects/video-browser-min.png",
         "alt": "Video Browser",
         "link": "https://github.com/YRlp98/video_browser",
         "tags": [
@@ -109,7 +109,7 @@
     },
     {
         "title": "Vue Imgur Uploader",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.co/storage/v1/object/sign/yrlp-storage/Images/vue_imgur_uploader-min.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL3Z1ZV9pbWd1cl91cGxvYWRlci1taW4ucG5nIiwiaWF0IjoxNjQ4NTc2MTg3LCJleHAiOjE5NjM5MzYxODd9.uurazeYBvk4e3iEaa9eiS58G6aEZsAhlD2aa8HnC_hY",
+        "image": "/images/projects/vue-imgur-uploader-min.png",
         "alt": "Vue Imgur Uploader",
         "link": "https://github.com/YRlp98/vue_imgur_uploader",
         "tags": [
@@ -121,7 +121,7 @@
     },
     {
         "title": "Ecomm",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.co/storage/v1/object/sign/yrlp-storage/Images/ecomm-min.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL2Vjb21tLW1pbi5wbmciLCJpYXQiOjE2NDg1NzQ4NDksImV4cCI6MTk2MzkzNDg0OX0.jBUnZzpCkmMGjmPmojqw4NKSPbkZClpUY-xH8wj0_xM",
+        "image": "/images/projects/ecomm-min.png",
         "alt": "Ecomm",
         "link": "https://github.com/YRlp98/ecomm",
         "tags": [
@@ -133,7 +133,7 @@
     },
     {
         "title": "Maze Game",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.co/storage/v1/object/sign/yrlp-storage/Images/maze_game-min.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL21hemVfZ2FtZS1taW4ucG5nIiwiaWF0IjoxNjQ4NTc0NjQ0LCJleHAiOjE5NjM5MzQ2NDR9.wbvRQJf_SkdKfpqqQVOa-6lrs-_Vi-fBcOOM83p1XO8",
+        "image": "/images/projects/maze-game-min.png",
         "alt": "Maze Game",
         "link": "https://github.com/YRlp98/maze_game",
         "tags": [
@@ -189,7 +189,7 @@
     },
     {
         "title": "Facebook UI with Tailwind CSS",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.co/storage/v1/object/sign/yrlp-storage/Images/Facebook UI with Tailwind CSS-min.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL0ZhY2Vib29rIFVJIHdpdGggVGFpbHdpbmQgQ1NTLW1pbi5wbmciLCJpYXQiOjE2NDg1NzQyMzMsImV4cCI6MTk2MzkzNDIzM30.Os9ttRbEeJuZC7I202UbL29ymHzvwlEbCZmbjPIoahM",
+        "image": "/images/projects/facebook-ui-with-tailwind-css-min.png",
         "alt": "Facebook UI with Tailwind CSS",
         "link": "https://github.com/YRlp98/facebook_ui_with_tailwindcss",
         "tags": [
@@ -265,7 +265,7 @@
     },
     {
         "title": "YRlp Static Website",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.co/storage/v1/object/sign/yrlp-storage/Images/yrlp_staticwebsite-min.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL3lybHBfc3RhdGljd2Vic2l0ZS1taW4ucG5nIiwiaWF0IjoxNjQ4NTczNTQ4LCJleHAiOjE5NjM5MzM1NDh9.5oeHYczflE_othT3ct9eatNtbINUU7mWbK2T2waLD2g",
+        "image": "/images/projects/yrlp-staticwebsite-min.png",
         "alt": "YRlp Static Website",
         "link": "https://github.com/YRlp98/yrlp",
         "tags": [
@@ -313,7 +313,7 @@
     },
     {
         "title": "Discord Dada Bot",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.in/storage/v1/object/sign/yrlp-storage/Images/discord.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL2Rpc2NvcmQuanBnIiwiaWF0IjoxNjQzMDI5NzMwLCJleHAiOjE5NTgzODk3MzB9.U2wh0a-TRtbybc3JgQI6umY03i482AiOnwid4D98AVM",
+        "image": "/images/projects/discord.jpg",
         "alt": "Discord Dada Bot",
         "link": "https://github.com/YRlp98/discord_dada_bot.js",
         "tags": [
@@ -325,7 +325,7 @@
     },
     {
         "title": "Foxhole Artillery",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.in/storage/v1/object/sign/yrlp-storage/Images/foxhole.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL2ZveGhvbGUuanBnIiwiaWF0IjoxNjQzMDMwNzA0LCJleHAiOjE5NTgzOTA3MDR9.M4zMn4pDVxbINGd26jvaTGtcSt9bu_BEt6iDFhtVu3o",
+        "image": "/images/projects/foxhole.jpg",
         "alt": "Foxhole Artillery",
         "link": "https://github.com/XeniacDev/FoxholeArtillery-mobile",
         "tags": [
@@ -337,7 +337,7 @@
     },
     {
         "title": "Flutter Responsive Helper Package",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.in/storage/v1/object/sign/yrlp-storage/Images/responsive_helper.jpeg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL3Jlc3BvbnNpdmVfaGVscGVyLmpwZWciLCJpYXQiOjE2NDMwMzEwNTQsImV4cCI6MTk1ODM5MTA1NH0.O1dYrRRk1B_OWHphC15-CYChZ832bt62enidvMPWn9A",
+        "image": "/images/projects/responsive-helper.jpeg",
         "alt": "Flutter Responsive Helper Package",
         "link": "https://github.com/YRlp98/responsive_helper",
         "tags": [
@@ -421,7 +421,7 @@
     },
     {
         "title": "SoundBox - Free and Open-Source Music Player",
-        "image": "https://lixbjgupmbwyplqhzkde.supabase.in/storage/v1/object/sign/yrlp-storage/Images/SoundBox.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ5cmxwLXN0b3JhZ2UvSW1hZ2VzL1NvdW5kQm94LnBuZyIsImlhdCI6MTY0MzAzMDM4OSwiZXhwIjoxOTU4MzkwMzg5fQ.BqPACgUfzwv-sF_h_tH3CoHegXEPAMZ4aJmoC8x6nGQ",
+        "image": "/images/projects/soundbox.png",
         "alt": "SoundBox - Free and Open-Source Music Player",
         "link": "https://github.com/YRlp98/SoundBox",
         "tags": [
