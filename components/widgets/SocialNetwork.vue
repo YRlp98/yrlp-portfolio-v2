@@ -9,6 +9,8 @@
         <AppImage src="/icons/dribbble.svg" :alt="$t('socialProfileAlt', { network: 'Dribbble' })" /></a>
       <a href="https://www.behance.net/yrlp98" target="_blank" rel="me noopener noreferrer">
         <AppImage src="/icons/behance.svg" :alt="$t('socialProfileAlt', { network: 'Behance' })" /></a>
+      <a href="https://unsplash.com/@yrlp98" target="_blank" rel="me noopener noreferrer">
+        <AppImage src="/icons/unsplash.svg" :alt="$t('socialProfileAlt', { network: 'Unsplash' })" /></a>
       <a href="https://x.com/YRlp98" target="_blank" rel="me noopener noreferrer">
         <AppImage src="/icons/x.svg" :alt="$t('socialProfileAlt', { network: 'X' })" /></a>
       <!-- <a
