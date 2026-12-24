@@ -99,7 +99,6 @@ export default defineNuxtConfig({
     optimizeDeps: {
       include: [
         '@oddbird/popover-polyfill',
-        '@vue/devtools-core',
         'gsap',
         'gsap/ScrollTrigger',
         'interestfor',
@@ -111,6 +110,19 @@ export default defineNuxtConfig({
           additionalData: '@use "@/assets/css/query.scss" as *;',
         },
       },
+    },
+  },
+
+  hooks: {
+    // Remove once Nuxt passes dev.sourcemap.css directly (nuxt/nuxt#37334).
+    'vite:extendConfig'(config) {
+      if (config.css?.devSourcemap === undefined) return
+      config.dev ??= {}
+      config.dev.sourcemap ??= {}
+      if (typeof config.dev.sourcemap === 'object') {
+        config.dev.sourcemap.css ??= config.css.devSourcemap
+      }
+      delete config.css.devSourcemap
     },
   },
 
