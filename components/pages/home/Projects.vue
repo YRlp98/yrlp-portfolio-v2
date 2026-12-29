@@ -1,14 +1,14 @@
 <template>
-  <div class="projects-container" id="homeProjects">
+  <div class="projects-container collection-preview" id="homeProjects">
     <h2 class="default-margin" :style="{ textAlign: `${changeAlign(activeLang)}` }">
       {{ $t("projects") }}
     </h2>
-    <div class="projects default-margin">
-      <div class="projects-cards">
-        <ProjectCard class="projectCard" v-for="project in projects" :key="project.id" :project="project" />
+    <div class="projects collection-body default-margin">
+      <div class="projects-cards card-grid">
+        <ProjectCard v-for="project in projects" :key="project.link" :project="project" />
       </div>
       <div>
-        <TextOnlyButton :text="$t('viewAll')" link="/projects" class="textOnlyButton" />
+        <TextOnlyButton :text="$t('viewAll')" link="/projects" />
       </div>
     </div>
     <TitleBackground title="Projects" class="titleBackground" vertical />
@@ -44,50 +44,3 @@ export default {
   },
 };
 </script>
-
-<style lang="scss" scoped>
-.projects-container {
-  position: relative;
-
-  h1 {
-    font-size: 28px;
-    color: var(--gray-1);
-    text-align: right;
-  }
-
-  .projects {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    .projects-cards {
-      margin-top: 40px;
-      margin-bottom: 40px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      width: 100%;
-      justify-content: center;
-
-      .projectCard {
-        width: 100%;
-
-        // Tablet
-        @include mediaQueryMin("md") {
-          height: min(245px);
-        }
-      }
-
-      @include mediaQueryMin("md") {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      @include mediaQueryMin("xl") {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-  }
-}
-</style>

@@ -78,6 +78,10 @@ it('ignores duplicate close requests and can reverse an unfinished exit', async 
   expect(menu.dialog.open).toBe(true)
 })
 
+it('ignores route changes before the menu dialog mounts', async () => {
+  await expect(NavbarMobile.methods.closeMenu.call({ $refs: {} })).resolves.toBeUndefined()
+})
+
 it('closes through settings and route changes in either language', async () => {
   locale.value = 'fa'
   const menu = renderMenu()

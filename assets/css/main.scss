@@ -6,6 +6,7 @@
 @use "@fortawesome/fontawesome-free/scss/fontawesome";
 @use "@fortawesome/fontawesome-free/scss/solid";
 @use "@fortawesome/fontawesome-free/scss/brands";
+@use "./components.css";
 @use "./reading";
 @use "./theme-transition";
 
@@ -62,6 +63,7 @@
 
 :root {
     color-scheme: light dark;
+    --radius-default: 5px;
 
     // Semantic theme colors
     --color-bg: #222222;

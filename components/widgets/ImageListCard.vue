@@ -2,7 +2,8 @@
   <div class="imageListCard-container">
     <a class="imageListCard" :href="link" target="_blank" rel="noopener noreferrer">
       <div class="image">
-        <AppImage :src="imageUrl" :alt="imageAlt" width="50" height="50" loading="lazy" decoding="async" />
+        <AppImage :src="imageUrl" :alt="imageAlt" :width="imageSize" :height="imageSize"
+          sizes="50px" :widths="[50, 100, 150]" loading="lazy" decoding="async" />
       </div>
       <TitleSubCard class="titleSubCard" :title="title" :description="description" icon="line" />
     </a>
@@ -19,6 +20,10 @@ export default {
     TitleSubCard,
   },
   props: {
+    imageSize: {
+      type: Number,
+      default: 50,
+    },
     link: {
       type: String,
       required: false,

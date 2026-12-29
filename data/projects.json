@@ -1,10 +1,30 @@
 [
     {
         "title": "Lunelio",
-        "image": "https://raw.githubusercontent.com/YRlp98/Lunelio/refs/heads/main/Docs/Images/lunelio-cover.webp",
+        "slug": "lunelio",
+        "year": 2026,
+        "version": "1.1.1",
+        "license": "MIT",
+        "image": "/images/projects/lunelio/cover.webp",
+        "imageWidth": 1585,
+        "imageHeight": 992,
+        "icon": "/images/projects/lunelio/icon.webp",
+        "iconSize": 256,
         "alt": "Lunelio - A small macOS widget for Spotify Desktop and the Spotify web player.",
         "link": "https://github.com/YRlp98/Lunelio",
+        "releases": "https://github.com/YRlp98/Lunelio/releases",
+        "screenshots": [
+            { "key": "themes", "src": "/images/projects/lunelio/themes.webp", "width": 1686, "height": 933 },
+            { "key": "small", "src": "/images/projects/lunelio/widget-small.webp", "width": 492, "height": 492 },
+            { "key": "settings", "src": "/images/projects/lunelio/settings.webp", "width": 980, "height": 1424 },
+            { "key": "cover", "src": "/images/projects/lunelio/cover.webp", "width": 1585, "height": 992 },
+            { "key": "medium", "src": "/images/projects/lunelio/widget-medium.webp", "width": 1032, "height": 492 }
+        ],
         "tags": [
+            {
+                "value": "Media",
+                "color": "#35E925"
+            },
             {
                 "value": "Others",
                 "color": "#FB4B4B"
@@ -13,9 +33,25 @@
     },
     {
         "title": "365 Surveys — Website Design & Development",
-        "image": "https://cdn.dribbble.com/userupload/49411530/file/6dd63154bcfba446538851b1d8c05086.png?resize=1024x768&vertical=center",
+        "slug": "365-surveys",
+        "year": 2024,
+        "client": "Fewzed Ltd",
+        "clientWebsite": "https://www.fewzed.co.uk/",
+        "image": "/images/projects/365-surveys/cover.webp",
+        "imageWidth": 2400,
+        "imageHeight": 1800,
+        "icon": "/images/projects/365-surveys/logo.svg",
         "alt": "365 Surveys website showcasing transportation data collection, monitoring, analytics, and test planning services.",
         "link": "https://dribbble.com/shots/27834123-365-Surveys-Website-Design-Development",
+        "website": "https://365surveys.vercel.app/",
+        "github": "https://github.com/YRlp98/365surveys",
+        "screenshots": [
+            { "key": "services", "src": "/images/projects/365-surveys/services.webp", "width": 1440, "height": 870 },
+            { "key": "driver", "src": "/images/projects/365-surveys/driver.webp", "width": 780, "height": 1520 },
+            { "key": "studies", "src": "/images/projects/365-surveys/studies.webp", "width": 780, "height": 1520 },
+            { "key": "drone", "src": "/images/projects/365-surveys/drone.webp", "width": 1440, "height": 870 },
+            { "key": "caseStudy", "src": "/images/projects/365-surveys/case.webp", "width": 1440, "height": 870 }
+        ],
         "tags": [
             {
                 "value": "Designing",
@@ -69,7 +105,9 @@
     },
     {
         "title": "YRlp's website",
-        "image": "/images/projects/yrlp-website-ss1-min.png",
+        "image": "/images/projects/yrlp-website-ss1-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "YRlp's website",
         "link": "https://github.com/YRlp98/yrlp-portfolio-v2",
         "tags": [
@@ -85,7 +123,9 @@
     },
     {
         "title": "Weather App Website",
-        "image": "/images/projects/weather-app-website.png",
+        "image": "/images/projects/weather-app-website.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Weather App Website",
         "link": "https://github.com/YRlp98/weather_app_website",
         "tags": [
@@ -97,10 +137,16 @@
     },
     {
         "title": "Video Browser",
-        "image": "/images/projects/video-browser-min.png",
+        "image": "/images/projects/video-browser-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Video Browser",
         "link": "https://github.com/YRlp98/video_browser",
         "tags": [
+            {
+                "value": "Media",
+                "color": "#35E925"
+            },
             {
                 "value": "Web",
                 "color": "#4D848B"
@@ -109,7 +155,9 @@
     },
     {
         "title": "Vue Imgur Uploader",
-        "image": "/images/projects/vue-imgur-uploader-min.png",
+        "image": "/images/projects/vue-imgur-uploader-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Vue Imgur Uploader",
         "link": "https://github.com/YRlp98/vue_imgur_uploader",
         "tags": [
@@ -121,7 +169,9 @@
     },
     {
         "title": "Ecomm",
-        "image": "/images/projects/ecomm-min.png",
+        "image": "/images/projects/ecomm-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Ecomm",
         "link": "https://github.com/YRlp98/ecomm",
         "tags": [
@@ -133,7 +183,10 @@
     },
     {
         "title": "Maze Game",
-        "image": "/images/projects/maze-game-min.png",
+        "image": "/images/projects/maze-game-min.webp",
+        "imageWidths": [400, 640],
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Maze Game",
         "link": "https://github.com/YRlp98/maze_game",
         "tags": [
@@ -189,7 +242,9 @@
     },
     {
         "title": "Facebook UI with Tailwind CSS",
-        "image": "/images/projects/facebook-ui-with-tailwind-css-min.png",
+        "image": "/images/projects/facebook-ui-with-tailwind-css-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Facebook UI with Tailwind CSS",
         "link": "https://github.com/YRlp98/facebook_ui_with_tailwindcss",
         "tags": [
@@ -265,7 +320,9 @@
     },
     {
         "title": "YRlp Static Website",
-        "image": "/images/projects/yrlp-staticwebsite-min.png",
+        "image": "/images/projects/yrlp-staticwebsite-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "YRlp Static Website",
         "link": "https://github.com/YRlp98/yrlp",
         "tags": [
@@ -314,6 +371,8 @@
     {
         "title": "Discord Dada Bot",
         "image": "/images/projects/discord.jpg",
+        "imageWidth": 1200,
+        "imageHeight": 800,
         "alt": "Discord Dada Bot",
         "link": "https://github.com/YRlp98/discord_dada_bot.js",
         "tags": [
@@ -325,7 +384,9 @@
     },
     {
         "title": "Foxhole Artillery",
-        "image": "/images/projects/foxhole.jpg",
+        "image": "/images/projects/foxhole.webp",
+        "imageWidth": 1800,
+        "imageHeight": 1350,
         "alt": "Foxhole Artillery",
         "link": "https://github.com/XeniacDev/FoxholeArtillery-mobile",
         "tags": [
@@ -338,6 +399,8 @@
     {
         "title": "Flutter Responsive Helper Package",
         "image": "/images/projects/responsive-helper.jpeg",
+        "imageWidth": 1280,
+        "imageHeight": 720,
         "alt": "Flutter Responsive Helper Package",
         "link": "https://github.com/YRlp98/responsive_helper",
         "tags": [
@@ -421,10 +484,16 @@
     },
     {
         "title": "SoundBox - Free and Open-Source Music Player",
-        "image": "/images/projects/soundbox.png",
+        "image": "/images/projects/soundbox.webp",
+        "imageWidth": 1440,
+        "imageHeight": 1204,
         "alt": "SoundBox - Free and Open-Source Music Player",
         "link": "https://github.com/YRlp98/SoundBox",
         "tags": [
+            {
+                "value": "Media",
+                "color": "#35E925"
+            },
             {
                 "value": "Mobile",
                 "color": "#38AF76"

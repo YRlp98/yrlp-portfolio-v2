@@ -5,7 +5,8 @@
 		</h2>
 		<div class="aboutMe-profile">
 			<div class="aboutMe-avatar">
-				<AppImage src="/images/yousef-roshandel.webp" :alt="$t('profileImageAlt')" width="170" height="170" loading="lazy" decoding="async" />
+				<AppImage src="/images/yousef-roshandel.webp" :alt="$t('profileImageAlt')" width="1024" height="1024"
+					sizes="170px" :widths="[170, 340, 510]" loading="lazy" decoding="async" />
 				<div class="square"></div>
 			</div>
 			<AboutMeInfo class="aboutMeInfo" />

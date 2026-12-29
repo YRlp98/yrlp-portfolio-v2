@@ -34,23 +34,30 @@ const keywords = {
   fa: 'YRlp, YRlp98, YR, Y.R, یوسف, روشندل, یوسف روشندل, توسعه‌دهنده, طراح, توسعه‌دهنده فرانت‌اند, برنامه‌نویس فرانت‌اند, توسعه‌دهنده وب, طراح وب, طراح UI/UX, برنامه‌نویس جاوااسکریپت, برنامه‌نویس Vue.js, برنامه‌نویس Nuxt.js, برنامه‌نویس Node.js, مهندس نرم‌افزار, طراحی وب واکنش‌گرا, نمونه کار, رزومه برنامه‌نویس, توسعه‌دهنده ایران, توسعه‌دهنده اراک',
 }
 
-export const useSiteSeo = (page, blogPosts) => {
+export const useSiteSeo = (page, { blogPosts, project, article } = {}) => {
   const route = useRoute()
   const routeBaseName = useRouteBaseName()
   const localePath = useLocalePath()
   const { locale, t } = useI18n()
   const currentLocale = computed(() => (locale.value === 'en' ? 'en' : 'fa'))
-  const currentContent = computed(() => seoContent[page][currentLocale.value])
+  const currentContent = computed(() => project ? {
+    title: `${project.title} | ${t('homePageName')}`,
+    description: article.value.description,
+  } : seoContent[page][currentLocale.value])
   const pageRoute = computed(() => ({ name: routeBaseName(route), params: route.params }))
   const englishUrl = computed(() => `${siteUrl}${localePath(pageRoute.value, 'en')}`)
   const farsiUrl = computed(() => `${siteUrl}${localePath(pageRoute.value, 'fa')}`)
   const canonicalUrl = computed(() => currentLocale.value === 'en' ? englishUrl.value : farsiUrl.value)
-  const blogCover = computed(() => {
+  const cover = computed(() => {
+    if (project) return {
+      image: new URL(project.image, siteUrl).href,
+      alt: article.value.meta.coverAlt || project.alt,
+    }
     const post = blogPosts?.value.find(post => post.image)
     return post && localizeBlogPost(post, currentLocale.value)
   })
-  const previewUrl = computed(() => blogCover.value?.image ?? profileImage.url)
-  const previewAlt = computed(() => blogCover.value?.alt || t('profileImageAlt'))
+  const previewUrl = computed(() => cover.value?.image ?? profileImage.url)
+  const previewAlt = computed(() => cover.value?.alt || t('profileImageAlt'))
 
   useHead(() => ({
     title: currentContent.value.title,
@@ -70,13 +77,13 @@ export const useSiteSeo = (page, blogPosts) => {
       { property: 'og:locale', content: currentLocale.value === 'en' ? 'en_US' : 'fa_IR' },
       { property: 'og:locale:alternate', content: currentLocale.value === 'en' ? 'fa_IR' : 'en_US' },
       { property: 'og:image', content: previewUrl.value },
-      ...(!blogCover.value ? [
+      ...(!cover.value ? [
         { property: 'og:image:type', content: 'image/webp' },
         { property: 'og:image:width', content: String(profileImage.width) },
         { property: 'og:image:height', content: String(profileImage.height) },
       ] : []),
       { property: 'og:image:alt', content: previewAlt.value },
-      { name: 'twitter:card', content: blogCover.value ? 'summary_large_image' : 'summary' },
+      { name: 'twitter:card', content: cover.value ? 'summary_large_image' : 'summary' },
       { name: 'twitter:title', content: currentContent.value.title },
       { name: 'twitter:description', content: currentContent.value.description },
       { name: 'twitter:creator', content: '@YRlp98' },
@@ -95,14 +102,14 @@ export const useSiteSeo = (page, blogPosts) => {
         type: 'application/ld+json',
         children: JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': page === 'home' ? 'ProfilePage' : 'CollectionPage',
+          '@type': page === 'home' ? 'ProfilePage' : project ? 'WebPage' : 'CollectionPage',
           '@id': `${canonicalUrl.value}#webpage`,
           url: canonicalUrl.value,
           name: currentContent.value.title,
           description: currentContent.value.description,
           inLanguage: currentLocale.value,
           isPartOf: { '@id': `${siteUrl}/#website` },
-          primaryImageOfPage: blogCover.value?.image ?? { '@id': profileImage['@id'] },
+          primaryImageOfPage: cover.value?.image ?? { '@id': profileImage['@id'] },
           ...(page === 'home'
             ? { mainEntity: { '@id': `${siteUrl}/#person` } }
             : { about: { '@id': `${siteUrl}/#person` } }),

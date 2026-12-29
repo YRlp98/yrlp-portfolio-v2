@@ -11,6 +11,13 @@ export function mount(component, initialProps = {}, globals = {}) {
   document.body.append(element)
   const app = createApp({ render: () => h(component, props) })
   app.component('AppImage', AppImage)
+  app.component('NuxtLink', {
+    props: ['to'],
+    render() {
+      const href = typeof this.to === 'string' ? this.to : `${this.to.path}?${new URLSearchParams(this.to.query)}`
+      return h('a', { href }, this.$slots.default())
+    },
+  })
   app.config.globalProperties.$t = (key, values = {}) =>
     (key.split('.').reduce((value, part) => value?.[part], messages) || key).replace(/\{(\w+)\}/g, (_, name) => values[name])
   Object.assign(app.config.globalProperties, globals)

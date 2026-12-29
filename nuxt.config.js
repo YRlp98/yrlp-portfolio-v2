@@ -1,5 +1,8 @@
 import { initialLoaderScript } from './utils/initial-loader.js'
 import fallbackPosts from './data/blogs.json' with { type: 'json' }
+import projects from './data/projects.json' with { type: 'json' }
+import { fileURLToPath } from 'node:url'
+import { cacheCardImages } from './scripts/cache-card-images.js'
 import { fetchVirgoolPosts } from './scripts/fetch-virgool-posts.js'
 import { homeSeoContent } from './utils/site.js'
 
@@ -10,11 +13,18 @@ const blogPosts = process.env.NODE_ENV === 'production'
   })
   : fallbackPosts
 
+const imageCache = fileURLToPath(new URL('./.data/card-images', import.meta.url))
+const cardImages = process.env.NODE_ENV === 'production'
+  ? await cacheCardImages([...blogPosts, ...projects], imageCache)
+  : {}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-04-01',
 
-  appConfig: { blogPosts },
+  appConfig: { blogPosts, cardImages },
+
+  image: { dirs: [imageCache] },
 
   site: {
     url: 'https://yrlp.ir',
@@ -92,14 +102,18 @@ export default defineNuxtConfig({
   components: true,
 
   // Modules
-  modules: ['@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/i18n', '@vercel/speed-insights'],
+  modules: ['@nuxt/image', '@nuxt/content', '@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/i18n', '@vercel/speed-insights'],
+
+  content: {
+    experimental: { sqliteConnector: 'native' },
+    build: { markdown: { highlight: false } },
+  },
 
   // Vite: inject SCSS mixins globally (replaces @nuxtjs/style-resources)
   vite: {
     optimizeDeps: {
       include: [
         '@oddbird/popover-polyfill',
-        '@vue/devtools-core',
         'gsap',
         'gsap/ScrollTrigger',
         'interestfor',
@@ -111,6 +125,23 @@ export default defineNuxtConfig({
           additionalData: '@use "@/assets/css/query.scss" as *;',
         },
       },
+    },
+  },
+
+  hooks: {
+    // IPX reads the cache directly. Publish only the generated previews.
+    'nitro:init'(nitro) {
+      nitro.options.publicAssets = nitro.options.publicAssets.filter(asset => asset.dir !== imageCache)
+    },
+    // Remove once Nuxt passes dev.sourcemap.css directly (nuxt/nuxt#37334).
+    'vite:extendConfig'(config) {
+      if (config.css?.devSourcemap === undefined) return
+      config.dev ??= {}
+      config.dev.sourcemap ??= {}
+      if (typeof config.dev.sourcemap === 'object') {
+        config.dev.sourcemap.css ??= config.css.devSourcemap
+      }
+      delete config.css.devSourcemap
     },
   },
 
