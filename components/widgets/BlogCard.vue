@@ -1,5 +1,5 @@
 <template>
-  <a :href="articleLink" target="_blank" rel="noopener noreferrer" class="blogCard-container">
+  <a :href="articleLink" target="_blank" rel="noopener noreferrer" class="blogCard-container card-link">
     <div class="blogCard">
       <AppImage :src="blog.image" :alt="blogText.alt" :lang="blogText.language" loading="lazy" decoding="async" />
       <div class="blogCard-info">
@@ -46,23 +46,9 @@ export default {
 
 <style lang="scss" scoped>
 .blogCard-container {
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-  border-radius: 5px;
-  background: transparent;
-  display: flex;
   flex-direction: column;
-  transition: transform 0.4s ease;
   background: var(--color-surface-elevated);
   box-shadow: var(--shadow-card);
-  text-decoration: none;
-  z-index: 9;
-  border-radius: 5px;
-
-  &:hover {
-    transform: translateY(10px);
-  }
 
   .blogCard {
     flex: 1;
@@ -74,7 +60,7 @@ export default {
       width: 100%;
       height: 225px;
       object-fit: cover;
-      border-radius: 5px 5px 0 0;
+      border-radius: var(--radius-default) var(--radius-default) 0 0;
     }
 
     .blogCard-info {
@@ -83,37 +69,30 @@ export default {
       flex-direction: column;
       width: 100%;
       box-sizing: border-box;
-      padding: 20px 20px;
+      padding: 20px;
       z-index: 9;
 
       h2,
       p {
         text-align: start;
+        display: -webkit-box;
+        line-clamp: 2;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        max-width: 90%;
       }
 
       h2 {
         color: var(--color-text);
         font-size: 1.375rem;
-        display: -webkit-box;
-        line-clamp: 2;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        text-overflow: ellipsis;
-        overflow: hidden;
-        max-width: 90%;
       }
 
       p {
         margin-top: 20px;
         font-size: 1rem;
-        color: var(--gray-1);
-        display: -webkit-box;
-        line-clamp: 2;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        text-overflow: ellipsis;
-        overflow: hidden;
-        max-width: 90%;
+        color: var(--color-text-muted);
       }
     }
 

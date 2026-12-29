@@ -88,7 +88,7 @@ export default {
     },
     async closeMenu() {
       const dialog = this.$refs.menuDialog;
-      if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+      if (!dialog?.open || dialog.hasAttribute('data-closing')) return;
       const request = Symbol('close');
       this.pendingClose = request;
       dialog.setAttribute('data-closing', '');

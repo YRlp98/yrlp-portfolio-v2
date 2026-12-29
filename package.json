@@ -15,6 +15,7 @@
     "deploy": "gh-pages --dist .output/public --branch gh-pages --nojekyll"
   },
   "dependencies": {
+    "@nuxt/content": "^3.17.1",
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/robots": "^6.2.4",
     "@nuxtjs/sitemap": "^8.6.2",
@@ -32,9 +33,11 @@
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
+    "@nuxtjs/mdc": "^0.23.7",
     "@vitejs/plugin-vue": "^6.0.11",
     "gh-pages": "^6.3.0",
     "happy-dom": "^21.0.4",
+    "minimark": "^0.2.0",
     "sass": "^1.108.1",
     "vitest": "^5.1.1"
   }

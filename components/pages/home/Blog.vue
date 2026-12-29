@@ -1,14 +1,14 @@
 <template>
-  <div class="blog-container" id="homeBlog">
+  <div class="blog-container collection-preview" id="homeBlog">
     <h2 class="default-margin" :style="{ textAlign: `${changeAlign(activeLang)}` }">
       {{ $t("blog") }}
     </h2>
-    <div class="blog default-margin">
-      <div class="blog-cards">
-        <BlogCard class="blogCard" v-for="blog in blogs" :key="blog.link" :blog="blog" />
+    <div class="blog collection-body default-margin">
+      <div class="blog-cards card-grid">
+        <BlogCard v-for="blog in blogs" :key="blog.link" :blog="blog" />
       </div>
       <div>
-        <TextOnlyButton :text="$t('viewAll')" link="/blog" class="textOnlyButton" />
+        <TextOnlyButton :text="$t('viewAll')" link="/blog" />
       </div>
     </div>
     <TitleBackground title="Blog" class="titleBackground" vertical />
@@ -41,44 +41,6 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
-.blog-container {
-  position: relative;
-
-  h1 {
-    font-size: 28px;
-    color: var(--gray-1);
-    text-align: right;
-  }
-
-  .blog {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    .blog-cards {
-      margin-top: 40px;
-      margin-bottom: 40px;
-      display: grid;
-      direction: rtl;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      justify-content: center;
-
-      .blogCard {
-        width: 100%;
-      }
-
-      @include mediaQueryMin("md") {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      @include mediaQueryMin("xl") {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-  }
-}
+<style scoped>
+.blog-cards { direction: rtl; }
 </style>

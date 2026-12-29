@@ -92,7 +92,12 @@ export default defineNuxtConfig({
   components: true,
 
   // Modules
-  modules: ['@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/i18n', '@vercel/speed-insights'],
+  modules: ['@nuxt/content', '@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/i18n', '@vercel/speed-insights'],
+
+  content: {
+    experimental: { sqliteConnector: 'native' },
+    build: { markdown: { highlight: false } },
+  },
 
   // Vite: inject SCSS mixins globally (replaces @nuxtjs/style-resources)
   vite: {

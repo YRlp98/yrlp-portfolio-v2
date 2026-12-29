@@ -8,7 +8,7 @@ Nuxt version, and currently runs on Nuxt 4.
 
 Website: https://yrlp.ir
 
-![Yousef Roshandel's Website](public/images/projects/yrlp-website-ss1-min.png "Yousef Roshandel's Website")
+![Yousef Roshandel's Website](public/images/projects/yrlp-website-ss1-min.webp "Yousef Roshandel's Website")
 
 ## Development
 
@@ -38,9 +38,75 @@ npm run generate
 npm run deploy
 ```
 
+## Writing project pages
+
+Edit the article in `content/projects/<slug>/en.md` or `fa.md`. See the
+[English Lunelio article](content/projects/lunelio/en.md) and its
+[Persian translation](content/projects/lunelio/fa.md) for working examples.
+
+1. In [data/projects.json](data/projects.json), give the project a unique
+   `slug` such as `my-app`. The card will open `/projects/my-app` or
+   `/fa/projects/my-app`. Cards without a slug still open their external link.
+2. Keep the shared title, year, cover, icon, tags, links and optional screenshot
+   paths and sizes in that JSON entry. Put local images in
+   `public/images/projects/my-app/` and use paths starting at `/images/`.
+3. Create both `content/projects/my-app/en.md` and `content/projects/my-app/fa.md`.
+   Translate the values and article body, keeping the field names and screenshot
+   keys the same. Run `npm test` to check both languages.
+
+### Markdown example
+
+```md
+---
+description: "A short summary for the project header and search results."
+intro: "An optional second sentence for the header."
+coverAlt: "The app’s weekly calendar on a phone"
+coverCaption: "Weekly calendar"
+platform: "Mobile"
+tools: "Figma"
+---
+
+This introduction appears beside the project facts.
+
+<!--more-->
+
+### Design decisions
+
+1. **Start with the week.** Show upcoming appointments first.
+2. Keep the [design notes](https://example.com/) easy to find.
+
+![Weekly view](/images/projects/my-app/week.webp "Calendar preview"){width="1200" height="900"}
+
+Watch the demo below.
+
+::youtube{id="VIDEO_ID" title="Calendar walkthrough"}
+::
+```
+
+The page supplies the project title and “About the project” heading. Put
+`<!--more-->` on its own line to switch from the introduction beside the facts
+to the full content width. Without it, the entire article stays beside the facts.
+
+Images and videos are optional and can appear anywhere in the article. Use
+the actual image dimensions to reserve space while loading. The first top-level
+YouTube block supplies the “Watch demo” button. Inline images open independently
+of the screenshot gallery.
+
+For a gallery, give each screenshot in `data/projects.json` a unique `key`,
+`src`, `width` and `height`. Add the matching key to the Markdown front matter
+in both languages. For a screenshot with the key `calendar`, use this structure.
+
+```yaml
+screenshots:
+  calendar:
+    alt: "A calendar with two appointments on Friday"
+    caption: "Weekly view"
+```
+
 ## Built with
 
 - [Nuxt 4](https://nuxt.com/) — application framework and routing.
+- [Nuxt Content](https://content.nuxt.com/) — localized Markdown project articles.
 - [Vue.js](https://vuejs.org/) — component-based UI development.
 - [GSAP](https://gsap.com/) — page and scroll animations.
 - [Sass](https://sass-lang.com/) — maintainable responsive styling.

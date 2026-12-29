@@ -1,48 +1,38 @@
 <template>
-  <a :href="project.link" target="_blank" rel="noopener noreferrer" class="projectCard-container">
+  <NuxtLink :to="project.slug ? $localePath(`/projects/${project.slug}`) : project.link"
+    :target="project.slug ? undefined : '_blank'" class="projectCard-container card-link">
     <AppImage :src="project.image" :alt="project.alt" loading="lazy" decoding="async" />
     <div class="projectCard-info">
       <h2>{{ project.title }}</h2>
-      <div class="projectCard-tags">
-        <div class="tags" v-for="tag in project.tags" :style="{ backgroundColor: tag.color }" :key="tag.value">
-          {{ $t(tag.value) }}
-        </div>
-      </div>
+      <ProjectTags :tags="project.tags" />
     </div>
-  </a>
+  </NuxtLink>
 </template>
 
-<script>
-export default {
-  name: "ProjectCard",
-  props: {
-    project: {
-      type: Object,
-    },
-  },
-};
+<script setup>
+import ProjectTags from "./ProjectTags.vue";
+
+defineProps({ project: Object });
 </script>
 
 <style lang="scss" scoped>
 .projectCard-container {
-  width: 100%;
   height: 215px;
-  box-sizing: border-box;
-  border-radius: 5px;
   padding: 22px;
-  background: transparent;
-  position: relative;
-  display: flex;
   align-items: flex-end;
-  transition: transform 0.4s ease;
   box-shadow: 0px 7px 10px rgba(black, 0.5);
-  text-decoration: none;
-  z-index: 9;
+
+  // Tablet
+  @include mediaQueryMin("md") {
+    height: 245px;
+  }
+
+  &:focus-visible {
+    transform: translateY(10px);
+  }
 
   &:hover,
   &:focus-visible {
-    transform: translateY(10px);
-
     img {
       filter: blur(3px);
     }
@@ -65,11 +55,11 @@ export default {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 5px;
+    border-radius: inherit;
     background: rgba(black, 0.6);
     filter: blur(3px);
     z-index: 2;
-    transition: 0.5s;
+    transition: opacity 0.5s;
     opacity: 0;
   }
 
@@ -80,7 +70,7 @@ export default {
     position: absolute;
     top: 0;
     left: 0;
-    border-radius: 5px;
+    border-radius: inherit;
     transition: filter 0.4s ease;
   }
 
@@ -90,7 +80,7 @@ export default {
     color: white;
     opacity: 0;
     transform: translateY(30px);
-    transition: 0.5s;
+    transition: opacity 0.5s, transform 0.5s;
 
     h2 {
       font-size: 1.5rem;
@@ -98,22 +88,7 @@ export default {
     }
 
     .projectCard-tags {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-start;
-      align-items: center;
       margin-top: 2.5px;
-
-      .tags {
-        font-size: 0.875rem;
-        color: #000;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 5px;
-        margin-right: 8.5px;
-        padding: 1px 3px 0px 3px;
-      }
     }
   }
 }

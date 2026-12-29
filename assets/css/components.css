@@ -1,0 +1,119 @@
+/* Shared controls. Keep navigation links and native buttons semantic. */
+.button {
+    border-radius: var(--radius-default);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 180ms, background-color 180ms;
+}
+
+.button:hover {
+    color: var(--color-accent);
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 1.25rem;
+    padding: 0.875rem 1.5rem;
+}
+
+.icon-button,
+.media-button {
+    display: grid;
+    place-items: center;
+}
+
+.icon-button {
+    width: 44px;
+    height: 44px;
+}
+
+.media-button {
+    position: relative;
+    width: 100%;
+    box-shadow: var(--shadow-card);
+    cursor: zoom-in;
+}
+
+.textOnlyButton {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    padding: 16px 32px 14px; /* Compensate for the font's vertical padding. */
+    transition: color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.textOnlyButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 90px 1px rgba(53, 233, 37, 0.25);
+}
+
+/* Listings and home page previews share the same card breakpoints. */
+.card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.card-link {
+    position: relative;
+    z-index: 9;
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: var(--radius-default);
+    text-decoration: none;
+    transition: transform 0.4s ease;
+}
+
+.card-link:hover {
+    transform: translateY(10px);
+}
+
+.collection-page {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 50px;
+}
+
+.collection-page > .title {
+    margin-top: 250px;
+    font-size: 2.125rem;
+    font-weight: bold;
+    color: var(--color-text-muted);
+}
+
+.collection-page > .card-grid {
+    margin-top: 80px;
+}
+
+.collection-preview {
+    position: relative;
+}
+
+.collection-preview > .collection-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.collection-preview .card-grid {
+    width: 100%;
+    margin-block: 40px;
+}

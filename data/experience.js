@@ -27,7 +27,7 @@ export const experienceGroups = [
         company: 'xeniac',
         description: 'xeniacDesc',
         link: 'https://xeniac.ir',
-        image: '/images/experience/xeniac.png',
+        image: '/images/experience/xeniac.webp',
         imageAlt: 'Xeniac',
         roles: [
           { title: 'HomePageExperiencXeniacFrontEnd', dates: 'HomePageExperiencXeniacFrontEndDate' },
@@ -45,7 +45,7 @@ export const experienceGroups = [
         company: 'samArea',
         description: 'samAreaDesc',
         link: 'https://samarena.ir/',
-        image: '/images/experience/samsung.png',
+        image: '/images/experience/samsung.webp',
         imageAlt: 'Sam Arena',
         roles: [
           { title: 'HomePageExperiencSamArena', dates: 'HomePageExperiencSamArenaDate' },
@@ -55,7 +55,7 @@ export const experienceGroups = [
         company: 'toranji',
         description: 'toranjiDesc',
         link: 'https://toranji.ir',
-        image: '/images/experience/toranji.png',
+        image: '/images/experience/toranji.webp',
         imageAlt: 'Toranji',
         roles: [
           { title: 'HomePageExperiencToranji', dates: 'HomePageExperiencToranjiDate' },
@@ -65,7 +65,7 @@ export const experienceGroups = [
         company: 'cafeDL',
         description: 'cafeDLDesc',
         link: 'https://cafedl.com/',
-        image: '/images/experience/cafedl.png',
+        image: '/images/experience/cafedl.webp',
         imageAlt: 'CafeDL',
         roles: [
           { title: 'HomePageExperiencCafeDL', dates: 'HomePageExperiencCafeDLDate' },

@@ -59,7 +59,7 @@
     h3 { font-size: 1.2rem; color: var(--color-text); }
     h4, p { font-size: 1rem; }
     a { color: var(--color-text); text-underline-offset: 0.2em; }
-    a:hover { text-decoration: underline; }
+    a:not(.tags):hover { text-decoration: underline; }
 
     .heroSection-container { text-align: start; }
     .heroTitle, .heroTitle > div { font-size: 0; }
@@ -122,6 +122,15 @@
     .blogCard-info p { margin-block-start: 0.5rem; }
     .projectCard-tags { flex-wrap: wrap; gap: 0.5rem; }
     .projectCard-tags .tags { background: transparent !important; color: var(--color-text-muted); margin: 0; padding: 0; }
+    .project-detail {
+      width: auto;
+      padding: 0;
+      header, .details { display: block; }
+      header, section, .story-image { margin-block: 2rem; }
+      .preview, .title img, h2 i { display: none; }
+      .track, .facts { margin-top: 1rem; }
+      .actions a { background: none; padding: 0; }
+    }
     .title { margin-block-start: 0; }
     .filter { margin-block: 1rem; }
   }
