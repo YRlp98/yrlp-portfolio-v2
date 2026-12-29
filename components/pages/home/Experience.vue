@@ -6,7 +6,7 @@
       <h3 class="catTitle">{{ $t(group.title) }}</h3>
 
       <template v-for="job in group.companies" :key="job.company">
-        <ImageListCard class="imageListCard" :link="job.link" :imageUrl="job.image"
+        <ImageListCard class="imageListCard" :link="job.link" :imageUrl="job.image" :imageSize="job.imageSize"
           :imageAlt="job.imageAlt" :title="$t(job.company)" :description="$t(job.description)" />
         <div class="subExperiences">
           <TitleSubCard v-for="role in job.roles" :key="role.title" class="titleSubCard"

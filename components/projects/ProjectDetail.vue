@@ -103,7 +103,8 @@ function changeImage(step) {
     <header>
       <div class="overview">
         <div class="title">
-          <AppImage v-if="project.icon" :src="project.icon" alt="" width="56" height="56" />
+          <AppImage v-if="project.icon" :src="project.icon" alt="" :width="project.iconSize || 56"
+            :height="project.iconSize || 56" sizes="56px" :widths="[56, 112]" />
           <h1 dir="ltr">{{ title }}</h1>
         </div>
         <p>{{ article.description }} {{ meta.intro }}</p>
@@ -123,7 +124,7 @@ function changeImage(step) {
           <i class="fa-solid fa-terminal"></i>
           ~/projects/{{ project.slug }}
         </span>
-        <AppImage :src="project.image" :alt="cover.alt"
+        <AppImage :src="project.image" :alt="cover.alt" sizes="(min-width: 1280px) 644px, (min-width: 768px) 55vw, 100vw"
           :width="project.imageWidth" :height="project.imageHeight" fetchpriority="high" />
       </button>
     </header>
@@ -201,6 +202,9 @@ function changeImage(step) {
             :aria-label="$t('enlargeImage', { image: screen.alt })"
             @click="enlarge(screenshots, index)">
             <AppImage :src="screen.src" :alt="screen.alt"
+              :sizes="screen.width > screen.height
+                ? '(min-width: 1280px) 580px, (min-width: 768px) 48vw, 88vw'
+                : '(min-width: 1280px) 290px, (min-width: 768px) 25vw, 88vw'"
               :width="screen.width" :height="screen.height" loading="lazy" />
           </button>
           <figcaption>{{ screen.caption }}</figcaption>

@@ -1,7 +1,9 @@
 <template>
   <NuxtLink :to="project.slug ? $localePath(`/projects/${project.slug}`) : project.link"
     :target="project.slug ? undefined : '_blank'" class="projectCard-container card-link">
-    <AppImage :src="project.image" :alt="project.alt" loading="lazy" decoding="async" />
+    <AppImage :src="project.image" :alt="project.alt" :width="project.imageWidth" :height="project.imageHeight"
+      :widths="project.imageWidths"
+      sizes="(min-width: 1280px) 387px, (min-width: 768px) 48vw, 100vw" loading="lazy" decoding="async" />
     <div class="projectCard-info">
       <h2>{{ project.title }}</h2>
       <ProjectTags :tags="project.tags" />

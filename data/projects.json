@@ -9,6 +9,7 @@
         "imageWidth": 1585,
         "imageHeight": 992,
         "icon": "/images/projects/lunelio/icon.webp",
+        "iconSize": 256,
         "alt": "Lunelio - A small macOS widget for Spotify Desktop and the Spotify web player.",
         "link": "https://github.com/YRlp98/Lunelio",
         "releases": "https://github.com/YRlp98/Lunelio/releases",
@@ -105,6 +106,8 @@
     {
         "title": "YRlp's website",
         "image": "/images/projects/yrlp-website-ss1-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "YRlp's website",
         "link": "https://github.com/YRlp98/yrlp-portfolio-v2",
         "tags": [
@@ -121,6 +124,8 @@
     {
         "title": "Weather App Website",
         "image": "/images/projects/weather-app-website.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Weather App Website",
         "link": "https://github.com/YRlp98/weather_app_website",
         "tags": [
@@ -133,6 +138,8 @@
     {
         "title": "Video Browser",
         "image": "/images/projects/video-browser-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Video Browser",
         "link": "https://github.com/YRlp98/video_browser",
         "tags": [
@@ -149,6 +156,8 @@
     {
         "title": "Vue Imgur Uploader",
         "image": "/images/projects/vue-imgur-uploader-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Vue Imgur Uploader",
         "link": "https://github.com/YRlp98/vue_imgur_uploader",
         "tags": [
@@ -161,6 +170,8 @@
     {
         "title": "Ecomm",
         "image": "/images/projects/ecomm-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Ecomm",
         "link": "https://github.com/YRlp98/ecomm",
         "tags": [
@@ -173,6 +184,9 @@
     {
         "title": "Maze Game",
         "image": "/images/projects/maze-game-min.webp",
+        "imageWidths": [400, 640],
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Maze Game",
         "link": "https://github.com/YRlp98/maze_game",
         "tags": [
@@ -229,6 +243,8 @@
     {
         "title": "Facebook UI with Tailwind CSS",
         "image": "/images/projects/facebook-ui-with-tailwind-css-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "Facebook UI with Tailwind CSS",
         "link": "https://github.com/YRlp98/facebook_ui_with_tailwindcss",
         "tags": [
@@ -305,6 +321,8 @@
     {
         "title": "YRlp Static Website",
         "image": "/images/projects/yrlp-staticwebsite-min.webp",
+        "imageWidth": 1380,
+        "imageHeight": 884,
         "alt": "YRlp Static Website",
         "link": "https://github.com/YRlp98/yrlp",
         "tags": [
@@ -353,6 +371,8 @@
     {
         "title": "Discord Dada Bot",
         "image": "/images/projects/discord.jpg",
+        "imageWidth": 1200,
+        "imageHeight": 800,
         "alt": "Discord Dada Bot",
         "link": "https://github.com/YRlp98/discord_dada_bot.js",
         "tags": [
@@ -365,6 +385,8 @@
     {
         "title": "Foxhole Artillery",
         "image": "/images/projects/foxhole.webp",
+        "imageWidth": 1800,
+        "imageHeight": 1350,
         "alt": "Foxhole Artillery",
         "link": "https://github.com/XeniacDev/FoxholeArtillery-mobile",
         "tags": [
@@ -377,6 +399,8 @@
     {
         "title": "Flutter Responsive Helper Package",
         "image": "/images/projects/responsive-helper.jpeg",
+        "imageWidth": 1280,
+        "imageHeight": 720,
         "alt": "Flutter Responsive Helper Package",
         "link": "https://github.com/YRlp98/responsive_helper",
         "tags": [
@@ -461,6 +485,8 @@
     {
         "title": "SoundBox - Free and Open-Source Music Player",
         "image": "/images/projects/soundbox.webp",
+        "imageWidth": 1440,
+        "imageHeight": 1204,
         "alt": "SoundBox - Free and Open-Source Music Player",
         "link": "https://github.com/YRlp98/SoundBox",
         "tags": [

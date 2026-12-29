@@ -15,7 +15,7 @@ const enlarge = inject('enlargeProjectImage')
   <button class="story-image button media-button" type="button" aria-haspopup="dialog"
     :aria-label="$t('enlargeImage', { image: alt || title })"
     @click="enlarge([{ src, alt, caption: title || alt }])">
-    <AppImage :src="src" :alt="alt" :width="width" :height="height" loading="lazy" />
+    <AppImage :src="src" :alt="alt" :width="width" :height="height" sizes="(min-width: 1280px) 1200px, 100vw" loading="lazy" />
   </button>
 </template>
 

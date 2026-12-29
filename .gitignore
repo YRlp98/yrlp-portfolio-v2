@@ -92,3 +92,4 @@ sw.*
 
 # Nuxt Content generated database
 .data/content/
+.data/card-images/

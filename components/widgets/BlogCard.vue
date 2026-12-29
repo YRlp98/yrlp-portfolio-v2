@@ -1,7 +1,8 @@
 <template>
   <a :href="articleLink" target="_blank" rel="noopener noreferrer" class="blogCard-container card-link">
     <div class="blogCard">
-      <AppImage :src="blog.image" :alt="blogText.alt" :lang="blogText.language" loading="lazy" decoding="async" />
+      <AppImage :src="blog.image" :alt="blogText.alt" :lang="blogText.language"
+        sizes="(min-width: 1280px) 387px, (min-width: 768px) 48vw, 100vw" loading="lazy" decoding="async" />
       <div class="blogCard-info">
         <h2 :lang="blogText.language" :dir="textDirection">{{ blogText.title }}</h2>
         <p :lang="blogText.language" :dir="textDirection">{{ blogText.description }}</p>

@@ -38,6 +38,14 @@ npm run generate
 npm run deploy
 ```
 
+## Responsive images
+
+Run `npm run generate` to create the static Nuxt Image previews. The build
+downloads supported project and blog covers from Dribbble, Virgool and GitHub
+into `.data/card-images/`. Only the generated sizes ship with the site.
+New posts discovered in the browser use their original cover URL until the
+next build. Development also uses the original remote URLs.
+
 ## Writing project pages
 
 Edit the article in `content/projects/<slug>/en.md` or `fa.md`. See the
@@ -50,6 +58,9 @@ Edit the article in `content/projects/<slug>/en.md` or `fa.md`. See the
 2. Keep the shared title, year, cover, icon, tags, links and optional screenshot
    paths and sizes in that JSON entry. Put local images in
    `public/images/projects/my-app/` and use paths starting at `/images/`.
+   Set `imageWidth` and `imageHeight` to the cover's original pixel dimensions.
+   Nuxt Image generates smaller WebP previews at build time. Use `imageWidths`
+   to limit the card variants if a resized file exceeds the original size.
 3. Create both `content/projects/my-app/en.md` and `content/projects/my-app/fa.md`.
    Translate the values and article body, keeping the field names and screenshot
    keys the same. Run `npm test` to check both languages.

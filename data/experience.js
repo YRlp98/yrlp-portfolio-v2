@@ -8,6 +8,7 @@ export const experienceGroups = [
         description: 'dotSwanDesc',
         link: 'https://dotswan.com/',
         image: '/images/experience/dotswan-logo.webp',
+        imageSize: 200,
         imageAlt: 'dotSwan',
         roles: [
           { title: 'HomePageExperiencDotSwan', dates: 'HomePageExperiencDotSwanFrontEndDate' },
@@ -18,6 +19,7 @@ export const experienceGroups = [
         description: 'fewzedDesc',
         link: 'http://fewzed.co.uk/',
         image: '/images/experience/fewzed-ltd-logo.webp',
+        imageSize: 200,
         imageAlt: 'Fewzed',
         roles: [
           { title: 'HomePageExperiencFewzewd', dates: 'HomePageExperiencFewzedFrontEndDate' },
