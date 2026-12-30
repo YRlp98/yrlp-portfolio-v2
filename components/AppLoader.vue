@@ -58,7 +58,8 @@ onBeforeUnmount(finishLoading);
   background-color: var(--color-surface);
   isolation: isolate;
 
-  html[data-initial-loading] & {
+  // Show the splash only until the server-rendered page is available.
+  html[data-initial-loading]:not(:has(#main-content h1)) & {
     display: grid;
   }
 

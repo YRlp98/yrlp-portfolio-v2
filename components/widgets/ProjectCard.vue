@@ -3,7 +3,8 @@
     :target="project.slug ? undefined : '_blank'" class="projectCard-container card-link">
     <AppImage :src="project.image" :alt="project.alt" :width="project.imageWidth" :height="project.imageHeight"
       :widths="project.imageWidths"
-      sizes="(min-width: 1280px) 387px, (min-width: 768px) 48vw, 100vw" loading="lazy" decoding="async" />
+      sizes="(min-width: 1280px) 387px, (min-width: 768px) 48vw, 100vw"
+      :loading="priority ? 'eager' : 'lazy'" :fetchpriority="priority ? 'high' : undefined" decoding="async" />
     <div class="projectCard-info">
       <h2>{{ project.title }}</h2>
       <ProjectTags :tags="project.tags" />
@@ -14,7 +15,7 @@
 <script setup>
 import ProjectTags from "./ProjectTags.vue";
 
-defineProps({ project: Object });
+defineProps({ project: Object, priority: Boolean });
 </script>
 
 <style lang="scss" scoped>

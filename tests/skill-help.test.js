@@ -40,7 +40,7 @@ it('connects hover and tap to a uniquely named popup with the correct descriptio
   expect(button.getAttribute('aria-expanded')).toBe('false')
   expect(panel.querySelector('p').textContent).toBe(en.skillDescriptions.vue)
   expect(panel.querySelector('a').getAttribute('href')).toBe(skill.link)
-  expect(panel.querySelector('a').getAttribute('aria-label')).toBe('Read more about Vue.js')
+  expect(panel.querySelector('a').textContent.trim()).toBe('Read more about Vue.js')
   const pair = mount({ render: () => h('div', [h(SkillHelp, { skill }), h(SkillHelp, { skill })]) })
   const ids = [...pair.element.querySelectorAll('[popover]')].map(node => node.id)
   expect(new Set(ids).size).toBe(2)

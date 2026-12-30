@@ -44,12 +44,10 @@ export default {
 	mounted() {
 		if (import.meta.client && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			this.animationContext = this.$gsap.context(() => {
-				this.$gsap.from(this.$refs.heroWelcome.children, {
-					opacity: 0,
-					y: 100,
+				this.$gsap.from(this.$refs.heroWelcome.querySelector('span'), {
+					scaleX: 0,
 					duration: 1,
 					ease: "back.out(1.7)",
-					stagger: 0.2,
 				});
 			}, this.$el);
 		}

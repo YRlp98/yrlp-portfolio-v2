@@ -14,9 +14,8 @@
       @interest="suppressInterest && $event.preventDefault()">
       <strong>{{ skill.title }}</strong>
       <p>{{ $t(`skillDescriptions.${skill.id}`) }}</p>
-      <a :href="skill.link" target="_blank" rel="noopener noreferrer"
-        :aria-label="$t('readMoreAboutSkill', { skill: skill.title })">
-        <span class="skill-help__link-label">{{ $t('readMore') }}</span>
+      <a :href="skill.link" target="_blank" rel="noopener noreferrer">
+        <span class="skill-help__link-label">{{ $t('readMoreAboutSkill', { skill: skill.title }) }}</span>
         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
       </a>
     </div>

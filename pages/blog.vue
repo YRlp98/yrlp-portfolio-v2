@@ -2,7 +2,7 @@
   <div class="blog-container collection-page default-margin" :style="{ direction: `${changeDirection(activeLang)}` }">
     <h1 class="title">{{ $t("blog") }}</h1>
     <div class="blog-cards card-grid">
-      <BlogCard v-for="blog in blogs" :key="blog.link" :blog="blog" />
+      <BlogCard v-for="(blog, index) in blogs" :key="blog.link" :blog="blog" :priority="index === 0" />
     </div>
   </div>
 </template>

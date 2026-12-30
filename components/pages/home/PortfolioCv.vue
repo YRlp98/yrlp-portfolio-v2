@@ -1,7 +1,7 @@
 <template>
   <article class="portfolio-cv" :dir="locale === 'fa' ? 'rtl' : 'ltr'">
     <header class="cv-header">
-      <h1>{{ $t('homePageName') }}</h1>
+      <p class="cv-name">{{ $t('homePageName') }}</p>
       <p class="cv-subtitle">{{ $t('profileRole') }}</p>
       <ul class="cv-contact">
         <li>{{ $t('iran') }}</li>
@@ -97,12 +97,13 @@ function linkLabel(link) {
       font-family: PeydaWeb, Arial, sans-serif;
     }
 
-    h1, h2, h3, h4, p {
+    h2, h3, h4, p {
       margin: 0;
       line-height: inherit;
     }
 
-    h1 {
+    .cv-name {
+      font-weight: bold;
       color: inherit;
       font-size: 30pt;
       line-height: 1.12;

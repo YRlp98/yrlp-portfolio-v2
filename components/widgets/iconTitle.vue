@@ -3,7 +3,7 @@
     <div :style="style" class="icon-background">
       <AppImage :src="`/icons/${icon}.svg`" :alt="alt" />
     </div>
-    <h2>{{ title }}</h2>
+    <h3>{{ title }}</h3>
   </div>
 </template>
 
@@ -58,7 +58,7 @@ export default {
     }
   }
 
-  h2 {
+  h3 {
     margin-top: 10px;
     font-size: 1.563rem;
     color: var(--gray-1);

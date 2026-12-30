@@ -2,6 +2,7 @@ import { initialLoaderScript } from './utils/initial-loader.js'
 import fallbackPosts from './data/blogs.json' with { type: 'json' }
 import projects from './data/projects.json' with { type: 'json' }
 import { fileURLToPath } from 'node:url'
+import { subsetIcons } from './scripts/subset-icons.js'
 import { cacheCardImages } from './scripts/cache-card-images.js'
 import { fetchVirgoolPosts } from './scripts/fetch-virgool-posts.js'
 import { homeSeoContent } from './utils/site.js'
@@ -24,7 +25,19 @@ export default defineNuxtConfig({
 
   appConfig: { blogPosts, cardImages },
 
-  image: { dirs: [imageCache] },
+  alias: {
+    'portfolio-fonts': process.env.NODE_ENV === 'production'
+      ? fileURLToPath(new URL('./.data/portfolio-fonts', import.meta.url))
+      : fileURLToPath(new URL('./node_modules/@fortawesome/fontawesome-free/webfonts', import.meta.url)),
+  },
+  // Vercel's runtime optimizer cannot read our build-only cover cache.
+  image: { provider: process.env.NODE_ENV === 'production' ? 'ipxStatic' : 'ipx', dirs: [imageCache] },
+  nitro: {
+    prerender: { routes: ['/', '/fa', '/projects', '/fa/projects', '/blog', '/fa/blog'], crawlLinks: true },
+  },
+  experimental: {
+    defaults: { nuxtLink: { prefetchOn: 'interaction' } },
+  },
 
   site: {
     url: 'https://yrlp.ir',
@@ -93,16 +106,13 @@ export default defineNuxtConfig({
   // Global CSS
   css: ['@/assets/css/main.scss'],
 
-  // Plugins
-  plugins: [
-    // gsap.client.js is automatically client-only due to .client suffix
+  modules: [
+    async function portfolioFonts(_, nuxt) {
+      if (!nuxt.options.dev) await subsetIcons(nuxt.options.rootDir, nuxt.options.alias['portfolio-fonts'])
+    },
+    '@nuxt/image', '@nuxt/content', '@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/i18n',
+    ...(process.env.VERCEL ? ['@vercel/speed-insights'] : []),
   ],
-
-  // Auto import components
-  components: true,
-
-  // Modules
-  modules: ['@nuxt/image', '@nuxt/content', '@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/i18n', '@vercel/speed-insights'],
 
   content: {
     experimental: { sqliteConnector: 'native' },
@@ -132,6 +142,10 @@ export default defineNuxtConfig({
     // IPX reads the cache directly. Publish only the generated previews.
     'nitro:init'(nitro) {
       nitro.options.publicAssets = nitro.options.publicAssets.filter(asset => asset.dir !== imageCache)
+      // Keep the crawler from serving stale pages from a prior static export on Vercel.
+      nitro.hooks.hook('prerender:config', (config) => {
+        config.output = { ...config.output, publicDir: nitro.options.output.publicDir }
+      })
     },
     // Remove once Nuxt passes dev.sourcemap.css directly (nuxt/nuxt#37334).
     'vite:extendConfig'(config) {

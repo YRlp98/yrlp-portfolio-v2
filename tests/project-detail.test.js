@@ -118,12 +118,15 @@ it('filters projects by the URL tag and clears only that filter for All', async 
   expect(titles()).toHaveLength(projects.length)
 })
 
-it('shows the project overview, screenshots and demo before similar projects', async () => {
+it('loads the demo only after activation and shows it before similar projects', async () => {
   const element = await mountDetail()
   const sections = element.querySelectorAll('article > section')
   expect(element.querySelector('.details h2').textContent.trim()).toBe('About the project')
   expect([...sections].map(section => section.className)).toEqual(['details', 'gallery', 'similar'])
-  expect(element.querySelector('.story iframe').src).toBe('https://www.youtube-nocookie.com/embed/x3gZU8NNUTI')
+  expect(element.querySelector('.story iframe')).toBeNull()
+  element.querySelector('.story .video-preview').click()
+  await nextTick()
+  expect(element.querySelector('.story iframe').src).toBe('https://www.youtube-nocookie.com/embed/x3gZU8NNUTI?autoplay=1')
 
   const allProjects = element.querySelector('.similar .projects-cards + a')
   expect(allProjects.textContent).toBe('See all projects')
@@ -184,8 +187,12 @@ it('supports multiple videos without a screenshot gallery or desktop preview', a
   const article = await parseArticle('::youtube{id="first"}\n::\n\nExample\n\n::youtube{id="second"}\n::')
   const page = await mountDetail('en', { ...surveys, screenshots: undefined }, article)
   expect(page.querySelector('.gallery, .story-image')).toBeNull()
-  expect([...page.querySelectorAll('.prose iframe')].map(frame => frame.src))
-    .toEqual(['https://www.youtube-nocookie.com/embed/first', 'https://www.youtube-nocookie.com/embed/second'])
+  const buttons = page.querySelectorAll('.prose .video-preview')
+  expect(buttons).toHaveLength(2)
+  buttons[1].click()
+  await nextTick()
+  expect(page.querySelectorAll('.prose iframe')).toHaveLength(1)
+  expect(page.querySelector('iframe').src).toBe('https://www.youtube-nocookie.com/embed/second?autoplay=1')
 })
 
 it('shows the 365 Surveys website details, gallery and three other web design projects', async () => {

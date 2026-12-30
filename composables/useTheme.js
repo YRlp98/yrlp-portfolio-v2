@@ -5,7 +5,7 @@ let themeTransition
 let themeChange = 0
 
 export const useTheme = () => {
-  const { $gsap } = useNuxtApp()
+  const nuxtApp = useNuxtApp()
   const theme = useState('theme', () => 'dark')
   const resolvedTheme = useState('resolved-theme', () => 'dark')
 
@@ -57,7 +57,7 @@ export const useTheme = () => {
       || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return update()
 
     // Snapshotting moving content would crossfade two different positions.
-    const isMoving = $gsap?.isTweening('#main-content, #main-content *')
+    const isMoving = nuxtApp.$gsap?.isTweening('#main-content, #main-content *')
       || document.getAnimations().some(animation => animation.playState === 'running'
         && animation.effect?.target?.matches?.('.menu__content, .desktop-settings-popover')
         && ['transform', 'translate', 'scale', 'rotate'].includes(animation.transitionProperty))
