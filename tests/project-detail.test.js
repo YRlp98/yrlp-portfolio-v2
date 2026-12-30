@@ -1,5 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { h, nextTick, reactive, ref, Suspense } from 'vue'
+import { createI18n } from 'vue-i18n'
+import en from '../i18n/en.json'
 import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 import MDCRenderer from '@nuxtjs/mdc/runtime/components/MDCRenderer.vue'
 import { fromHast, toHast } from 'minimark/hast'
@@ -105,10 +107,13 @@ it('filters projects by the URL tag and clears only that filter for All', async 
   vi.stubGlobal('useSiteSeo', vi.fn())
   const $route = reactive({ query: { tag: 'Media', source: 'portfolio' } })
   const $router = { push: vi.fn() }
-  const { element } = mount(ProjectList, {}, { ...globals, $route, $router })
+  const { t, n } = createI18n({ legacy: false, locale: 'en', messages: { en } }).global
+  const { element } = mount(ProjectList, {}, { ...globals, $route, $router, $n: n, $t: t })
+  const count = () => element.querySelector('.projects-cards + output').textContent
   const titles = () => [...element.querySelectorAll('.projectCard-info h2')].map(title => title.textContent)
   const active = () => element.querySelector('.filter [aria-pressed="true"]').textContent.trim()
   expect(active()).toBe('Media')
+  expect(count()).toBe(`${titles().length} projects`)
   expect(titles()).toEqual(projects.filter(p => p.tags.some(t => t.value === 'Media')).map(p => p.title))
   element.querySelector('.filter button').click()
   expect($router.push).toHaveBeenCalledWith({ query: { source: 'portfolio', tag: undefined } })
@@ -116,6 +121,7 @@ it('filters projects by the URL tag and clears only that filter for All', async 
   await nextTick()
   expect(active()).toBe('All')
   expect(titles()).toHaveLength(projects.length)
+  expect(count()).toBe(`${projects.length} projects`)
 })
 
 it('loads the demo only after activation and shows it before similar projects', async () => {

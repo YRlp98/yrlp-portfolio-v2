@@ -4,6 +4,7 @@
     <div class="blog-cards card-grid">
       <BlogCard v-for="(blog, index) in blogs" :key="blog.link" :blog="blog" :priority="index === 0" />
     </div>
+    <output class="collection-count">{{ $t('postCount', { count: $n(blogs.length) }, blogs.length) }}</output>
   </div>
 </template>
 

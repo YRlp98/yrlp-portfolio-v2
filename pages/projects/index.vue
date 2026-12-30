@@ -13,8 +13,9 @@
       </ul>
     </div>
     <div class="projects-cards card-grid">
-      <ProjectCard v-for="(project, index) in filterdProjects" :key="project.link" :project="project" :priority="index === 0" />
+      <ProjectCard v-for="(project, index) in filteredProjects" :key="project.link" :project="project" :priority="index === 0" />
     </div>
+    <output class="collection-count">{{ $t('projectCount', { count: $n(filteredProjects.length) }, filteredProjects.length) }}</output>
   </div>
 </template>
 
@@ -64,7 +65,7 @@ export default {
         { key: "Others", name: this.$t("Others"), color: "var(--tag-other)" },
       ];
     },
-    filterdProjects: function () {
+    filteredProjects() {
       if (this.activeTag === "All") {
         return this.projects;
       }
@@ -83,13 +84,11 @@ export default {
     align-items: center;
     gap: 12px;
     margin-top: 25px;
-    direction: rtl;
     line-height: 1.4;
 
     p {
       color: var(--gray-1);
       font-size: 1rem;
-      flex-shrink: 0;
       white-space: nowrap;
     }
 
@@ -135,14 +134,12 @@ export default {
     .filter {
       flex-direction: column;
       align-items: stretch;
-      gap: 12px;
 
       p {
         font-size: 0.938rem;
       }
 
       ul {
-        width: 100%;
         justify-content: flex-start;
         column-gap: 12px;
         row-gap: 12px;
