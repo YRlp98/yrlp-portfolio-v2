@@ -80,6 +80,59 @@
         ]
     },
     {
+        "title": "Sytemonitor — Landing Page & Documentation",
+        "slug": "sytemonitor",
+        "client": "Fewzed Ltd",
+        "image": "/images/projects/sytemonitor/cover.webp",
+        "imageWidth": 1600,
+        "imageHeight": 1000,
+        "alt": "Sytemonitor logo above the site monitoring map on a laptop, tablet and phone.",
+        "link": "https://sytemonitor.co.uk/home",
+        "website": "https://sytemonitor.co.uk/home",
+        "documentation": "https://sytemonitor.co.uk/help/",
+        "tags": [
+            { "value": "Designing", "color": "#FB4B8A" },
+            { "value": "Web", "color": "#4D848B" }
+        ]
+    },
+    {
+        "title": "KMAN Web",
+        "slug": "kmanweb",
+        "image": "/images/projects/kmanweb/cover.webp",
+        "imageWidth": 1600,
+        "imageHeight": 1000,
+        "alt": "KMAN Web logo and two previews of the platform’s journal directory.",
+        "link": "https://kmanweb.com/",
+        "website": "https://kmanweb.com/",
+        "tags": [
+            { "value": "Web", "color": "#4D848B" }
+        ]
+    },
+    {
+        "title": "KMAN Research Institute",
+        "slug": "kman-research",
+        "image": "/images/projects/kman-research/cover.webp",
+        "imageWidth": 1600,
+        "imageHeight": 1000,
+        "alt": "KMAN Research Institute logo beside a team gathered around a laptop.",
+        "link": "https://yrlp.ir/projects/kman-research",
+        "tags": [
+            { "value": "Web", "color": "#4D848B" }
+        ]
+    },
+    {
+        "title": "KMANPUB",
+        "slug": "kmanpub",
+        "image": "/images/projects/kmanpub/cover.webp",
+        "imageWidth": 1600,
+        "imageHeight": 1000,
+        "alt": "KMAN Publication logo and three academic journal covers.",
+        "link": "https://yrlp.ir/projects/kmanpub",
+        "tags": [
+            { "value": "Web", "color": "#4D848B" }
+        ]
+    },
+    {
         "title": "PsyPhile Logo Design",
         "image": "https://cdn.dribbble.com/userupload/17656774/file/original-316b9388165dd39ab70df5195385e281.png?resize=1024x768&vertical=center",
         "alt": "PsyPhile Logo Design",

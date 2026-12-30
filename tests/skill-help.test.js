@@ -18,6 +18,13 @@ function toggle(panel, state) {
   panel.dispatchEvent(event)
 }
 
+it('gives each main skill a percentage for its proficiency bar', () => {
+  for (const skill of mainSkillGroups.flatMap(group => group.skills)) {
+    expect(Number(skill.width)).toBeGreaterThanOrEqual(0)
+    expect(Number(skill.width)).toBeLessThanOrEqual(100)
+  }
+})
+
 it('gives every skill a unique identifier, bilingual explanation, and HTTPS reading link', () => {
   const skills = [...mainSkillGroups, ...otherSkillGroups].flatMap(group => group.skills)
   expect(skills.length).toBeGreaterThan(0)

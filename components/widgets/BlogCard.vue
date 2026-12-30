@@ -7,7 +7,7 @@
       <div class="blogCard-info">
         <h2 :lang="blogText.language" :dir="textDirection">{{ blogText.title }}</h2>
         <p :lang="blogText.language" :dir="textDirection">{{ blogText.description }}</p>
-        <div v-if="blog.likeCount != null || blog.commentCount != null" class="blogCard-stats">
+        <div v-if="blog.publishedAt || blog.likeCount != null || blog.commentCount != null" class="blogCard-stats">
           <span v-if="blog.likeCount != null" role="img"
             :aria-label="$t('blogLikeCount', { count: $n(blog.likeCount) }, blog.likeCount)">
             <i class="fa-solid fa-heart" aria-hidden="true"></i>
@@ -18,6 +18,7 @@
             <i class="fa-solid fa-comment" aria-hidden="true"></i>
             <span aria-hidden="true">{{ $n(blog.commentCount) }}</span>
           </span>
+          <time v-if="publishedDate" :datetime="blog.publishedAt">{{ publishedDate }}</time>
         </div>
       </div>
     </div>
@@ -42,7 +43,13 @@ export default {
     const blogText = computed(() => localizeBlogPost(props.blog, locale.value));
     const textDirection = computed(() => blogText.value.language === "fa" ? "rtl" : "ltr");
 
-    return { articleLink, blogText, textDirection };
+    const publishedDate = computed(() => {
+      if (!props.blog.publishedAt) return "";
+      const date = new Date(props.blog.publishedAt);
+      return date.toLocaleDateString(locale.value, { dateStyle: "medium", timeZone: "UTC" });
+    });
+
+    return { articleLink, blogText, textDirection, publishedDate };
   },
 };
 </script>
@@ -101,12 +108,18 @@ export default {
 
     .blogCard-stats {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
       gap: 0.875rem;
       margin-block-start: auto;
       padding-block-start: 1.5rem;
       color: var(--color-text-muted);
       font-size: 0.875rem;
+
+      time {
+        margin-inline-start: auto;
+        white-space: nowrap;
+      }
 
       > span {
         display: inline-flex;

@@ -1,4 +1,4 @@
-import { virgoolCoverImage, virgoolPostLink, virgoolProfileUrl } from '../utils/virgool.js'
+import { mergeBlogPosts, virgoolCoverImage, virgoolPostLink, virgoolProfileUrl } from '../utils/virgool.js'
 
 function readCount(element) {
   const digits = element?.textContent.trim()
@@ -60,7 +60,8 @@ export function useBlogPosts() {
 
       // The profile HTML only lists the first page. Keep older posts from the build.
       const latestLinks = new Set(latestPosts.map(post => post.link))
-      posts.value = latestPosts.concat(posts.value.filter(post => !latestLinks.has(virgoolPostLink(post.link))))
+      const refreshed = mergeBlogPosts(latestPosts, posts.value)
+      posts.value = refreshed.concat(posts.value.filter(post => !latestLinks.has(virgoolPostLink(post.link))))
     } catch {
       // Keep the prerendered posts when Virgool is unreachable.
     }

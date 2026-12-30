@@ -8,7 +8,7 @@ import { fetchVirgoolPosts } from './scripts/fetch-virgool-posts.js'
 import { homeSeoContent } from './utils/site.js'
 
 const blogPosts = process.env.NODE_ENV === 'production'
-  ? await fetchVirgoolPosts().catch((error) => {
+  ? await fetchVirgoolPosts(fallbackPosts).catch((error) => {
     console.warn(`Using saved blog posts: ${error.message}`)
     return fallbackPosts
   })
