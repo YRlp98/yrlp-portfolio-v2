@@ -15,7 +15,7 @@
     <div class="projects-cards card-grid">
       <ProjectCard v-for="(project, index) in filteredProjects" :key="project.link" :project="project" :priority="index === 0" />
     </div>
-    <output class="project-count">{{ $t('projectCount', { count: $n(filteredProjects.length) }, filteredProjects.length) }}</output>
+    <output class="collection-count">{{ $t('projectCount', { count: $n(filteredProjects.length) }, filteredProjects.length) }}</output>
   </div>
 </template>
 
@@ -153,13 +153,5 @@ export default {
   }
 
   .projects-cards { direction: ltr; }
-
-  .project-count {
-    margin-block-start: 2.5rem;
-    text-align: center;
-    color: var(--color-text-muted);
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
-  }
 }
 </style>

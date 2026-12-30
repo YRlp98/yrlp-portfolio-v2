@@ -78,6 +78,7 @@
   "enlargeImage": "Enlarge screenshot of {image}",
   "closeImage": "Close screenshot",
   "blog": "Blog",
+  "postCount": "{count} post | {count} posts",
   "blogLikeCount": "{count} like | {count} likes",
   "blogCommentCount": "{count} comment | {count} comments",
   "loading": "Loading",

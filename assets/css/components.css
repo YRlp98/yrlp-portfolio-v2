@@ -103,6 +103,14 @@
     margin-top: 80px;
 }
 
+.collection-page > .collection-count {
+    margin-block-start: 2.5rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
 .collection-preview {
     position: relative;
 }
