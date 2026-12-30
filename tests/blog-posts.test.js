@@ -75,6 +75,27 @@ it('shares one profile request and updates the posts in profile order', async ()
   expect(blogPosts.value.slice(2)).toEqual(fallbackPosts)
 })
 
+it('keeps saved article covers and publication dates through both Virgool refreshes', async () => {
+  const saved = fallbackPosts.find(post => post.link.endsWith('epk8ffamktgf'))
+  const link = encodeURI(saved.link)
+  fetchProfile.mockResolvedValueOnce(Response.json({
+    data: [{ title: saved.title, url: link, image: null, publishedAt: '2025-02-06T00:05:04+04:30' }],
+    pagination: { lastPage: 1 },
+  }))
+  const posts = useBlogPosts()
+  posts.value = await fetchVirgoolPosts(fallbackPosts)
+  expect(posts.value[0]).toMatchObject({ image: saved.image, publishedAt: '2025-02-06' })
+
+  fetchProfile.mockResolvedValueOnce(new Response(`
+    <article>
+      <a href="${link}"><h3>${saved.title}</h3></a>
+      <img src="https://static.virgool.ir/images/app/no-thumbnail.png">
+    </article>
+  `))
+  await mounted[0]()
+  expect(posts.value[0]).toMatchObject({ image: saved.image, alt: saved.title, publishedAt: '2025-02-06' })
+})
+
 it('keeps the prerendered posts if Virgool returns an unrecognized page', async () => {
   fetchProfile.mockResolvedValue(new Response('<main>Profile unavailable</main>'))
   const posts = useBlogPosts()
@@ -96,6 +117,7 @@ it('fetches all Virgool pages for prerendering and keeps their covers and counts
         title: 'پست جدید',
         url: 'https://virgool.ir/@YRlp98/new-post-abcdefghijkl',
         image: 'https://files.virgool.ir/upload/new.png',
+        publishedAt: '2024-07-13T18:22:11+04:30',
         likesCount: 2,
         commentsCount: 0,
       }],
@@ -113,13 +135,13 @@ it('fetches all Virgool pages for prerendering and keeps their covers and counts
   expect(fetchProfile).toHaveBeenCalledTimes(2)
   expect(fetchProfile.mock.calls[1][0]).toMatch(/\?page=2$/)
   expect(posts).toMatchObject([
-    { title: 'پست جدید', image: 'https://files.virgool.ir/upload/new.png', likeCount: 2, commentCount: 0 },
+    { title: 'پست جدید', image: 'https://files.virgool.ir/upload/new.png', publishedAt: '2024-07-13', likeCount: 2, commentCount: 0 },
     { title: 'پست قبلی', image: '' },
   ])
 })
 
 it('uses proofread previews while preserving the original post and metadata', () => {
-  const post = fallbackPosts[0]
+  const post = fallbackPosts.find(post => post.link.endsWith('s49iqwetlwxd'))
   expect(localizeBlogPost(post, 'en')).toMatchObject({
     title: 'Node.js Best Practices: A Guide for Developers',
     alt: 'Node.js Best Practices: A Guide for Developers',
@@ -132,7 +154,7 @@ it('uses proofread previews while preserving the original post and metadata', ()
   })
   expect(post.description).toContain('وب اسکرپینگ')
 
-  const flutterPost = fallbackPosts[2]
+  const flutterPost = fallbackPosts.find(post => post.link.endsWith('c8rup1enxz4f'))
   const localized = localizeBlogPost(flutterPost, 'fa')
   expect(localized.title).toBe('نقشهٔ راهی برای تبدیل شدن به یک توسعه‌دهندهٔ فلاتر')
   expect(localized.alt).toBe(localized.title)

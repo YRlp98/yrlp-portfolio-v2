@@ -1,6 +1,6 @@
-import { virgoolCoverImage, virgoolPostLink, virgoolPostsApiUrl } from '../utils/virgool.js'
+import { mergeBlogPosts, virgoolCoverImage, virgoolPostLink, virgoolPostsApiUrl } from '../utils/virgool.js'
 
-export async function fetchVirgoolPosts() {
+export async function fetchVirgoolPosts(saved = []) {
   const posts = new Map()
   const signal = AbortSignal.timeout(6000)
   let lastPage = 1
@@ -25,9 +25,11 @@ export async function fetchVirgoolPosts() {
       if (!title || !link) continue
 
       const image = virgoolCoverImage(post.image)
+      const publishedAt = typeof post.publishedAt === 'string' ? post.publishedAt.slice(0, 10) : ''
       posts.set(link, {
         title,
         link,
+        publishedAt: Number.isFinite(Date.parse(publishedAt)) ? publishedAt : '',
         description: typeof post.description === 'string' ? post.description : '',
         image,
         alt: image ? title : '',
@@ -38,5 +40,5 @@ export async function fetchVirgoolPosts() {
   }
 
   if (!posts.size) throw new Error('Virgool returned no usable posts')
-  return [...posts.values()]
+  return mergeBlogPosts([...posts.values()], saved)
 }
