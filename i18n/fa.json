@@ -44,6 +44,7 @@
   "aboutSkill": "دربارهٔ {skill}",
   "skills": "مهارت‌ها",
   "projects": "پروژه‌ها",
+  "projectCount": "{count} پروژه",
   "allProjects": "همهٔ پروژه‌ها",
   "similarProjects": "پروژه‌های مشابه",
   "seeAllProjects": "مشاهدهٔ همهٔ پروژه‌ها",

@@ -44,6 +44,7 @@
   "aboutSkill": "About {skill}",
   "skills": "Skills",
   "projects": "Projects",
+  "projectCount": "{count} project | {count} projects",
   "allProjects": "All projects",
   "similarProjects": "Similar projects",
   "seeAllProjects": "See all projects",
