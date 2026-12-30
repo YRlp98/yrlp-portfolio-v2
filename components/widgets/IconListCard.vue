@@ -4,7 +4,7 @@
       <div class="icon">
         <AppImage src="/icons/education.svg" alt="education icon" />
       </div>
-      <TitleSubCard class="titleSubCard" :title="title" :description="description" />
+      <TitleSubCard heading="h3" class="titleSubCard" :title="title" :description="description" />
     </a>
   </div>
 </template>
@@ -65,7 +65,7 @@ export default {
     transform-origin: right center;
     transition: scale 160ms ease;
 
-    &:is(:hover, :focus-visible) :deep(h4) {
+    &:is(:hover, :focus-visible) :deep(h3) {
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
@@ -75,7 +75,7 @@ export default {
         scale: 1.02;
       }
 
-      &:hover:not(:focus-visible) :deep(h4) {
+      &:hover:not(:focus-visible) :deep(h3) {
         text-decoration: none;
       }
 

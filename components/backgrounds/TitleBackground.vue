@@ -1,6 +1,6 @@
 <template>
   <div class="titleBackground-container" :class="{ 'titleBackground--vertical': vertical }" aria-hidden="true">
-    <h2>&lt;{{ title }}&gt;</h2>
+    <span :data-title="`<${title}>`"></span>
   </div>
 </template>
 
@@ -30,7 +30,9 @@ export default {
   z-index: -1;
   pointer-events: none;
 
-  h2 {
+  span {
+    display: block;
+    &::before { content: attr(data-title); }
     text-transform: uppercase;
     font-size: var(--title-background-font-size, 6.25rem);
     font-weight: 800;
@@ -53,7 +55,7 @@ export default {
   margin-inline: auto;
   padding-inline: 1.25rem;
 
-  h2 {
+  span {
     @include vertical-text;
   }
 
@@ -67,7 +69,7 @@ export default {
 }
 
 @media (width < 768px) {
-  .titleBackground--mobile-vertical h2 {
+  .titleBackground--mobile-vertical span {
     @include vertical-text;
   }
 }

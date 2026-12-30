@@ -1,7 +1,7 @@
 // Font Awesome
 @use "@fortawesome/fontawesome-free/scss/variables" with (
     $font-display: swap,
-    $font-path: "@fortawesome/fontawesome-free/webfonts"
+    $font-path: "portfolio-fonts"
 );
 @use "@fortawesome/fontawesome-free/scss/fontawesome";
 @use "@fortawesome/fontawesome-free/scss/solid";
@@ -254,7 +254,7 @@ a {
 
 // English-only layout corrections. Persian keeps the original RTL component rules.
 html[data-locale="en"] {
-    .footer-container.is-ltr .socialNetwork-container .titleBackground h2 {
+    .footer-container.is-ltr .socialNetwork-container .titleBackground span {
         text-align: right !important;
     }
 
@@ -292,7 +292,7 @@ html[data-locale="en"] {
         align-items: flex-start !important;
     }
 
-    .titleSubCard-container h4 {
+    .titleSubCard-container :is(h3, h4) {
         text-align: left !important;
     }
 

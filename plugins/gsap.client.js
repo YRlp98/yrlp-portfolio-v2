@@ -1,13 +1,13 @@
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+export default defineNuxtPlugin((nuxtApp) => {
+  const routeBaseName = useRouteBaseName()
+  addRouteMiddleware(async (to) => {
+    if (routeBaseName(to) !== 'index' || nuxtApp.$gsap) return
 
-export default defineNuxtPlugin(() => {
-  gsap.registerPlugin(ScrollTrigger)
-
-  return {
-    provide: {
-      gsap,
-      ScrollTrigger,
-    },
-  }
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+      import('gsap'),
+      import('gsap/ScrollTrigger'),
+    ])
+    gsap.registerPlugin(ScrollTrigger)
+    nuxtApp.provide('gsap', gsap)
+  }, { global: true })
 })

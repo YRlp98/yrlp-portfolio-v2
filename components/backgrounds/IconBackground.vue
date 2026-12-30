@@ -54,7 +54,7 @@ const icons = [
   "fa-brands fa-yahoo",
   "fa-brands fa-steam",
   "fa-solid fa-music",
-  "fa-regular fa-face-smile",
+  "fa-solid fa-face-smile",
   "fa-brands fa-sass",
   "fa-brands fa-node-js",
   "fa-brands fa-npm",

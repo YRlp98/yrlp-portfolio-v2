@@ -1,7 +1,7 @@
 <template>
   <div class="titleSubCard-container">
     <div class="titleSubCard">
-      <h4>{{ title }}</h4>
+      <component :is="heading">{{ title }}</component>
       <div class="descriptiont">
         <AppImage :src="`/icons/${icon}.svg`" alt="" />
         <p>{{ description }}</p>
@@ -14,6 +14,7 @@
 export default {
   name: "TitleSubCard",
   props: {
+    heading: { type: String, default: "h4" },
     title: {
       type: String,
       required: false,
@@ -46,7 +47,7 @@ export default {
     align-items: flex-end;
   }
 
-  h4 {
+  h3, h4 {
     font-size: 1.063rem;
     color: var(--color-text);
     text-align: right;

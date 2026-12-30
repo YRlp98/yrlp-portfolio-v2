@@ -13,7 +13,7 @@
       </ul>
     </div>
     <div class="projects-cards card-grid">
-      <ProjectCard v-for="project in filterdProjects" :key="project.link" :project="project" />
+      <ProjectCard v-for="(project, index) in filterdProjects" :key="project.link" :project="project" :priority="index === 0" />
     </div>
   </div>
 </template>

@@ -118,7 +118,7 @@ function changeImage(step) {
       </div>
 
       <button class="preview button media-button" type="button" aria-haspopup="dialog"
-        :aria-label="$t('enlargeImage', { image: cover.alt })"
+        :aria-label="`~/projects/${project.slug} — ${$t('enlargeImage', { image: cover.alt })}`"
         @click="enlarge([cover])">
         <span class="terminal" dir="ltr" aria-hidden="true">
           <i class="fa-solid fa-terminal"></i>
@@ -148,7 +148,7 @@ function changeImage(step) {
           <dt>{{ $t('version') }}</dt>
           <dd>
             <a v-if="project.releases" class="version fact-link" :href="project.releases" target="_blank"
-              rel="noopener noreferrer" :aria-label="$t('releases') + ' ' + project.version">
+              rel="noopener noreferrer" :aria-label="$t('releases') + ' v' + project.version">
               <bdi>v{{ project.version }}</bdi>
               <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
