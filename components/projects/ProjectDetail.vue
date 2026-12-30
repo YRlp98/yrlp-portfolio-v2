@@ -22,6 +22,7 @@ const demo = body.value.find(node => node[0] === 'youtube')?.[1].id
 const title = project.title.split(' — ')[0]
 const actions = [
   { href: project.website, icon: 'fa-solid fa-globe', label: 'liveSite' },
+  { href: project.documentation, icon: 'fa-solid fa-book-open', label: 'documentation' },
   { href: github, icon: 'fa-brands fa-github', label: project.website ? 'github' : 'viewOnGithub' },
   { href: project.behance, icon: 'fa-brands fa-behance', label: 'behance' },
   { href: dribbble, icon: 'fa-brands fa-dribbble', label: 'dribbble' },
