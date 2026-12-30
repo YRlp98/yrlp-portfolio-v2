@@ -56,6 +56,33 @@ it('waits quietly, highlights one visible icon, then fades back before the next 
   expect(element.querySelectorAll('.is-highlighted')).toHaveLength(1)
 })
 
+it('moves the glow to the last tapped icon and resumes automatic highlights', async () => {
+  const { element } = await renderBackground()
+  const [, first, second] = element.querySelectorAll('i')
+  await vi.advanceTimersByTimeAsync(4000)
+  first.click()
+  await vi.advanceTimersByTimeAsync(700)
+  second.click()
+  await vi.advanceTimersByTimeAsync(700)
+  expect(element.querySelectorAll('.is-highlighted')).toHaveLength(1)
+  expect(element.querySelector('.is-highlighted')).toBe(second)
+  await vi.advanceTimersByTimeAsync(700)
+  expect(element.querySelector('.is-highlighted')).toBeNull()
+  await vi.advanceTimersByTimeAsync(4000)
+  expect(element.querySelector('.is-highlighted')).toBe(first)
+})
+
+it('allows taps with reduced motion while keeping automatic highlights off', async () => {
+  const { element } = await renderBackground()
+  motion.matches = true
+  motion.dispatchEvent(new Event('change'))
+  const icon = element.querySelector('i')
+  icon.click()
+  expect(element.querySelector('.is-highlighted')).toBe(icon)
+  await vi.advanceTimersByTimeAsync(8000)
+  expect(element.querySelector('.is-highlighted')).toBeNull()
+})
+
 it('uses the long end of the random pause without making highlights frequent', async () => {
   const { element } = await renderBackground()
   vi.mocked(Math.random).mockReturnValue(0.999)

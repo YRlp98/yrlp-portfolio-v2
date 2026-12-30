@@ -1,6 +1,6 @@
 <template>
   <section ref="iconBackground" :class="{ 'is-ready': isReady }" aria-hidden="true">
-    <div class="icon-field" :style="fieldStyle">
+    <div class="icon-field" :style="fieldStyle" @click="onIconTap">
       <div class="row" v-for="row in rows" :key="row.id">
         <i v-for="icon in row.icons" :key="icon.id" :class="icon.className" aria-hidden="true"></i>
       </div>
@@ -192,6 +192,16 @@ export default {
       this.highlightedIcon?.classList.remove('is-highlighted');
       this.highlightedIcon = null;
     },
+    onIconTap(event) {
+      const icon = event.target.closest('i');
+      if (icon) this.highlight(icon);
+    },
+    highlight(icon) {
+      this.clearHighlight();
+      this.highlightedIcon = icon;
+      icon.classList.add('is-highlighted');
+      this.highlightTimer = window.setTimeout(this.queueHighlight, 1400);
+    },
     queueHighlight() {
       this.clearHighlight();
       if (!this.$refs.iconBackground || !this.isReady || !this.isInView || document.hidden || this.motionQuery.matches) return;
@@ -206,9 +216,8 @@ export default {
           return x > Math.max(0, bounds.left) && x < Math.min(window.innerWidth, bounds.right)
             && y > Math.max(0, bounds.top) && y < Math.min(window.innerHeight, bounds.bottom);
         });
-        this.highlightedIcon = visibleIcons[Math.floor(Math.random() * visibleIcons.length)] || null;
-        this.highlightedIcon?.classList.add('is-highlighted');
-        this.highlightTimer = window.setTimeout(this.queueHighlight, 1400);
+        if (visibleIcons.length) this.highlight(visibleIcons[Math.floor(Math.random() * visibleIcons.length)]);
+        else this.queueHighlight();
       }, 4000 + Math.random() * 4000);
     },
     queueLayoutUpdate() {
@@ -306,8 +315,14 @@ section {
       forced-color-adjust: none;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      &.is-highlighted { color: var(--green-1); }
+    &.is-highlighted {
+      color: var(--green-1);
+      text-shadow: 0 0 120px var(--green-1);
+      transition-duration: 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
 
     @media (hover: hover) and (pointer: fine) {
