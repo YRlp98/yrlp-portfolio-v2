@@ -101,7 +101,7 @@ export default {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      margin-right: 50%;
+      column-gap: 2rem;
     }
   }
 
@@ -113,7 +113,6 @@ export default {
       margin-top: 40px;
       display: flex;
       flex-wrap: wrap;
-      justify-tracks: flex-end;
       justify-content: space-between;
 
       .skills {
