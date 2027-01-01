@@ -214,7 +214,7 @@ it('shows the 365 Surveys website details, gallery and three other web design pr
   expect(element.querySelector('.version')).toBeNull()
   const client = element.querySelector('.facts a.fact-link')
   expect(client.textContent.trim()).toBe('Fewzed Ltd')
-  expect(client.href).toBe('https://www.fewzed.co.uk/')
+  expect(client.href).toBe('https://uk.linkedin.com/company/fewzed-ltd')
   expect(client.target).toBe('_blank')
   expect(client.rel).toBe('noopener noreferrer')
   expect(element.querySelector('.facts').textContent).not.toContain('License')
