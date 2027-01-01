@@ -12,6 +12,7 @@ const { project, article } = defineProps({
   article: { type: Object, required: true },
 })
 const { meta, body } = article
+const tools = meta.tools?.split(/(?<=[,،])\s*/)
 const markdownComponents = { img: StoryImage, a: StoryLink, youtube: StoryVideo }
 // Nuxt Content includes the excerpt in the full body. Render it once beside the facts.
 const overview = meta.excerpt ?? body
@@ -156,9 +157,15 @@ function changeImage(step) {
             <bdi v-else>v{{ project.version }}</bdi>
           </dd>
         </div>
-        <div v-if="meta.tools">
+        <div v-if="tools" class="tools">
           <dt>{{ $t('projectTools') }}</dt>
-          <dd><bdi>{{ meta.tools }}</bdi></dd>
+          <dd>
+            <bdi>
+              <template v-for="(tool, index) in tools" :key="index">
+                {{ index ? ' ' : '' }}<span>{{ tool }}</span>
+              </template>
+            </bdi>
+          </dd>
         </div>
         <div v-if="project.year">
           <dt>{{ $t('projectYear') }}</dt>
@@ -386,6 +393,9 @@ figcaption { margin-top: 0.875rem; line-height: 1.4; color: var(--color-text-mut
   padding-inline-start: 20px;
 }
 .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+.facts .tools { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.tools dd { text-wrap: balance; }
+.tools span { white-space: nowrap; }
 .facts div + div { border-top: 1px solid var(--color-border); padding-top: 0.75rem; }
 dd { margin-inline-start: auto; text-align: end; }
 dt { color: var(--color-text-muted); }
