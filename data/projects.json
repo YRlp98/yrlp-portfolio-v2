@@ -112,12 +112,19 @@
     {
         "title": "KMAN Web",
         "slug": "kmanweb",
+        "client": "KMANPUB",
+        "clientWebsite": "https://journals.kmanpub.com/index.php/index/index",
         "image": "/images/projects/kmanweb/cover.webp",
         "imageWidth": 1600,
         "imageHeight": 1000,
         "alt": "KMAN Web logo and two previews of the platform’s journal directory.",
         "link": "https://kmanweb.com/",
         "website": "https://kmanweb.com/",
+        "screenshots": [
+            { "key": "heroDesktop", "src": "/images/projects/kmanweb/desktop.webp", "width": 2880, "height": 2120 },
+            { "key": "heroTablet", "src": "/images/projects/kmanweb/tablet.webp", "width": 1640, "height": 2640 },
+            { "key": "heroMobile", "src": "/images/projects/kmanweb/mobile.webp", "width": 780, "height": 3020 }
+        ],
         "tags": [
             { "value": "Web", "color": "#4D848B" }
         ]
@@ -125,11 +132,18 @@
     {
         "title": "KMAN Research Institute",
         "slug": "kman-research",
+        "client": "KMANPUB",
+        "clientWebsite": "https://journals.kmanpub.com/index.php/index/index",
         "image": "/images/projects/kman-research/cover.webp",
         "imageWidth": 1600,
         "imageHeight": 1000,
         "alt": "KMAN Research Institute logo beside a team gathered around a laptop.",
         "link": "https://yrlp.ir/projects/kman-research",
+        "screenshots": [
+            { "key": "heroDesktop", "src": "/images/projects/kman-research/desktop.webp", "width": 2880, "height": 1500 },
+            { "key": "heroTablet", "src": "/images/projects/kman-research/tablet.webp", "width": 1640, "height": 1930 },
+            { "key": "heroMobile", "src": "/images/projects/kman-research/mobile.webp", "width": 780, "height": 1520 }
+        ],
         "tags": [
             { "value": "Web", "color": "#4D848B" }
         ]
@@ -137,11 +151,18 @@
     {
         "title": "KMANPUB",
         "slug": "kmanpub",
+        "client": "KMANPUB",
+        "clientWebsite": "https://journals.kmanpub.com/index.php/index/index",
         "image": "/images/projects/kmanpub/cover.webp",
         "imageWidth": 1600,
         "imageHeight": 1000,
         "alt": "KMAN Publication logo and three academic journal covers.",
         "link": "https://yrlp.ir/projects/kmanpub",
+        "screenshots": [
+            { "key": "heroDesktop", "src": "/images/projects/kmanpub/desktop.webp", "width": 2880, "height": 1270 },
+            { "key": "heroTablet", "src": "/images/projects/kmanpub/tablet.webp", "width": 1640, "height": 1492 },
+            { "key": "heroMobile", "src": "/images/projects/kmanpub/mobile.webp", "width": 780, "height": 2440 }
+        ],
         "tags": [
             { "value": "Web", "color": "#4D848B" }
         ]

@@ -376,7 +376,8 @@ figure button {
 figure button:focus-visible { outline-offset: -4px; }
 figure img { height: 100%; object-fit: cover; }
 figure:where(.settings, .wide) img { object-position: top; }
-figure:is(.driver, .studies) img { object-fit: contain; }
+figure:is(.driver, .studies, .heroDesktop, .heroTablet, .heroMobile) img { object-fit: contain; }
+figure.heroDesktop img { object-position: center; }
 figure:is(.small, .medium) img { width: 78%; height: 74%; object-fit: contain; }
 figcaption { margin-top: 0.875rem; line-height: 1.4; color: var(--color-text-muted); }
 
