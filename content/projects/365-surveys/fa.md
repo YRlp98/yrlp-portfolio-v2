@@ -3,7 +3,7 @@ description: "وب‌سایت ‎365 Surveys را برای شرکت Fewzed طر�
 intro: "بازدیدکنندگان می‌توانند روش‌های مختلف بررسی ترافیک را مقایسه کنند و کاربرد داده‌های حمل‌ونقل را در پروژه‌های جاده‌ای ببینند."
 coverAlt: "نمای دسکتاپ و موبایل صفحهٔ اصلی وب‌سایت ‎365 Surveys"
 coverCaption: "نمای دسکتاپ و موبایل"
-platform: "دسکتاپ و موبایل"
+platform: "وب"
 tools: "Nuxt 4، Vue 3، Tailwind CSS، GSAP"
 screenshots:
   services:

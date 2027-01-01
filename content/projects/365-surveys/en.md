@@ -3,7 +3,7 @@ description: "I designed and built the 365 Surveys website for Fewzed Ltd."
 intro: "Visitors can compare traffic surveys and see how the team used transport data on real road projects."
 coverAlt: "Desktop and mobile views of the 365 Surveys homepage"
 coverCaption: "Desktop and mobile"
-platform: "Desktop and mobile"
+platform: "Web"
 tools: "Nuxt 4, Vue 3, Tailwind CSS, GSAP"
 screenshots:
   services:

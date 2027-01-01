@@ -3,7 +3,7 @@ description: "I designed and built Fewzed’s website while working at the compa
 intro: "The site presents its consulting services and products for the highways and construction industries."
 coverAlt: "Fewzed’s dark homepage with a purple wordmark and a dotted world map on a laptop and phone"
 coverCaption: "Fewzed on desktop and mobile"
-platform: "Desktop and mobile"
+platform: "Web"
 tools: "Nuxt 4, Vue 3, TypeScript, Tailwind CSS, GSAP, Spline"
 ---
 
