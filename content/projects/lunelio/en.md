@@ -1,6 +1,6 @@
 ---
 description: "Lunelio brings Spotify controls to your Mac’s desktop and Notification Center."
-intro: "You can see what’s playing and skip a track without switching windows."
+intro: "Play, pause, skip, and seek without switching apps."
 coverAlt: "Three sizes of the Lunelio widget showing Breathing Stone by Tenno"
 coverCaption: "Lunelio widgets"
 platform: "macOS 14 or later"
@@ -23,33 +23,66 @@ screenshots:
     caption: "Medium widget"
 ---
 
-I designed Lunelio around a small interruption. You’re working, a song comes on, and you want to know who’s playing. The widget keeps the artist, track title and playback controls together, even in its smallest size.
+**Lunelio** is a free, open-source Spotify widget for macOS. A glance at your desktop or Notification Center tells you what’s playing and how far along you are in the song. One click skips to the next track while you stay in the app you’re using.
 
-The smallest widget uses the album cover as a backdrop. In the wider layout, I moved the artwork to the left to give the track title more room. The buttons stay in the same order across all three sizes. You can also click the progress bar to jump through a song in 10% steps.
+**Lunelio** is designed to respond quickly while keeping battery, CPU, and memory use low. The Chrome connector limits how often it sends updates in the background, and the widget scales album art to fit its size.
+
+**Lunelio** works with Spotify Desktop and the Spotify web player in Google Chrome. You don’t need Spotify Premium or an API key. Spotify’s usual playback rules still apply.
 
 <!--more-->
 
-### Where the widget lives
-
-On a busy desktop, a small square of album art can be enough to recognise a track. But when a window covers the desktop, the widget disappears behind it. That’s where Notification Center comes in. Click the clock in the menu bar and the same controls slide into view beside your work.
-
 ![Lunelio on the Mac desktop and in Notification Center](/images/projects/lunelio/desktop.webp "Lunelio on macOS"){width="2400" height="1558"}
 
-### Set up Lunelio on your Mac
+### Features
 
-1. **Choose a music source.** Open Lunelio settings and choose Spotify Desktop, Spotify in Chrome or Automatic. If you regularly switch between the two, start with Automatic.
-2. **Connect the player.** For the desktop app, open Spotify and approve the macOS permission prompt when you click Connect. For the web player, add the Chrome connector and reload the Spotify tab.
-3. **Pick a size and location.** Right-click the desktop and choose Edit Widgets, or open Notification Center and use Edit Widgets there. Search for Lunelio and choose the size that fits the space you have.
+- Choose a small, medium, or large widget. Each one shows the album cover, song details, and playback progress.
+- Play, pause, or skip to the previous or next track.
+- Click the progress bar to move through a song in 10% steps.
+- Switch automatically between Spotify Desktop and Chrome based on where the music is playing.
+- The widget switches between light and dark mode with your Mac.
+- Start Lunelio at login and hide its menu bar icon.
+- Check for updates in Settings or open the Chrome connector to see if a new version is available.
 
-Watch the demo to see Lunelio in action.
+macOS decides when to refresh the widget, so the song details may take a moment to catch up.
+
+### Install Lunelio
+
+You’ll need macOS 14 or later. You can install Lunelio without Xcode.
+
+1. Download the DMG from [here](https://github.com/YRlp98/Lunelio/releases) and open it.
+2. Drag **Lunelio** into **Applications**, then open the app. Apple hasn’t notarized Lunelio yet. If macOS blocks it, follow the [installation guide](https://github.com/YRlp98/Lunelio/blob/main/Docs/Installing%20Lunelio.md).
+3. Right-click your desktop and choose **Edit Widgets**. Search for **Lunelio** and pick a small, medium, or large widget. You can also add it to Notification Center.
+4. Click **•••** on the widget and choose **Settings…** to connect Spotify.
+
+### Connect Spotify Desktop
+
+Open [Spotify’s Mac app](https://www.spotify.com/download/mac/), then click **Connect Spotify Desktop** in Lunelio’s settings. When macOS asks, give Lunelio permission to control Spotify. You won’t need a browser extension for the Mac app.
+
+### Connect the Spotify web player in Chrome
+
+1. In Lunelio’s settings, click **Add Chrome connector**. The connector folder opens.
+2. Go to `chrome://extensions` in Chrome and turn on **Developer mode**. Click **Load unpacked** and select the connector folder.
+3. Open [Spotify’s web player](https://open.spotify.com/) and reload the tab once. Start a song in Spotify. You can now control it from the widget.
+
+This also works if you’ve installed Spotify as a web app through Chrome.
+
+If you use both players, choose **Automatic** in Settings. Start a song in Chrome and the widget controls the web player. If you play music in both at once, Spotify Desktop takes priority.
+
+### Use the widget
+
+Use the buttons to play, pause, or skip to the previous or next song. Click the progress bar to jump forward or back in 10% steps. Click the album cover to open Spotify.
+
+If the widget won’t start playback after you reopen a Spotify tab, click **Play** once in Spotify.
+
+Open **•••** and choose **Settings…** to set Lunelio to start at login. You can also hide the menu bar icon there.
 
 ::youtube{id="x3gZU8NNUTI" title="Lunelio demo on macOS"}
 ::
 
-### One set of controls, two players
+### Update Lunelio
 
-You can start a playlist in the Spotify desktop app and switch to the web player in Chrome. I used AppleScript for the desktop app and a Chrome extension for the browser. In automatic mode, Lunelio switches to the active player. If both are playing, the desktop app takes priority.
+Click **•••** on the widget, open **Settings…**, and choose **Check for Updates**. You can also open the Chrome connector to check for updates. If there’s a newer stable release, you’ll see **Update available** next to the version number.
 
-Having two possible sources raises a practical question. When you press pause, which player will respond? I put the connection status and the current track together in settings. That gives you a way to check the connection before you go back to the widget.
+To install the update, download the latest DMG from [GitHub Releases](https://github.com/YRlp98/Lunelio/releases). Quit Lunelio, replace the copy in **Applications** with the new one, then reopen it.
 
-I built the interface in SwiftUI and used WidgetKit for the three widget sizes. The project is open source. You can browse the implementation and download releases from [Lunelio on GitHub.](https://github.com/YRlp98/Lunelio)
+If you use Chrome, reload **Lunelio Connector** in `chrome://extensions` first. Then reload your Spotify tabs.

@@ -3,7 +3,7 @@ description: "I designed and built the 365 Surveys website for Fewzed Ltd."
 intro: "Visitors can compare traffic surveys and see how the team used transport data on real road projects."
 coverAlt: "Desktop and mobile views of the 365 Surveys homepage"
 coverCaption: "Desktop and mobile"
-platform: "Desktop and mobile"
+platform: "Web"
 tools: "Nuxt 4, Vue 3, Tailwind CSS, GSAP"
 screenshots:
   services:
@@ -23,34 +23,34 @@ screenshots:
     caption: "A382 case study"
 ---
 
-Two people looking at the same junction might have different questions. How many vehicles pass through at rush hour? How do drivers react to a new sign? I put Traffic Counts and Driver Behaviour side by side so visitors can see which survey fits their question.
+**365 Surveys** collects and analyses transport data. The team counts vehicles, studies how drivers behave and develops test plans. Its website helps people planning road projects compare survey methods and see how the team has used the data on other roads.
 
-I paired each service with a photograph and a short explanation of what the team measures. Visitors can scan the cards, then open a service page for the details. I used the same layout for case studies, with the road name and a summary of the work over a photo of the site.
+A traffic count can tell you how many cars pass through a junction at rush hour. To find out whether drivers change lanes at the last moment, you’d look at driver behaviour. I designed the service cards around that distinction. Each pairs a photo with a short description of what the survey measures.
 
 <!--more-->
 
-### Two ways into the site
+### Services and case studies
 
-Someone commissioning a survey may already know what they need. Someone planning a road scheme may want to see how a similar project took shape first. I gave Services and Case Studies equal weight in the main navigation so either visitor can start there.
+I put Services and Case Studies next to each other in the main menu. If you know which survey you need, you can go straight to its page. If you’re planning roadworks, you can start with a project similar to yours.
 
 ![The 365 Surveys homepage with night traffic on a motorway](/images/projects/365-surveys/home.webp "365 Surveys homepage"){width="1680" height="870"}
 
-### Choosing a survey for a junction
+### Which survey fits the junction?
 
-Imagine a junction where queues build up each morning. A photograph of the queue tells you there’s a problem. The next step depends on what you need to find out. I wrote the service summaries around those differences so visitors can compare the options before opening a detailed page.
+Take a junction where traffic backs up every morning. Which survey you choose depends on what you want to know about the queue.
 
-1. **How busy is the junction?** Traffic counts show how many vehicles pass through and how that number changes during the day. Comparing time periods helps identify when the morning peak starts and ends.
-2. **What do drivers do as they approach?** A driver behaviour survey can focus on a particular sign or lane marking. For example, do drivers change lanes at the last moment?
-3. **Where does the queue begin?** An aerial view can show several approaches at once. It lets the team follow the queue back from the junction and see whether it reaches another access point.
+- **Traffic Counts** breaks down the number of vehicles by time of day. You can see when the morning rush starts and ends.
+- **Driver Behaviour** looks at what drivers do as they approach a sign or lane marking. Do they wait until the last moment to change lanes?
+- **Drone Surveys** gives you a view of several approaches at once. You can trace the queue back from the junction to see whether it blocks another entrance.
 
-### From a desktop grid to a phone screen
+### Reading the cards on a phone
 
-On desktop, two cards sit side by side. On a phone, each card has the full width of the screen. I kept the title and short summary on the photograph in both layouts. The arrow in the corner marks the way into the full story, and the darker part of the image gives the text a consistent backdrop.
+On desktop, the cards sit side by side in pairs. On a phone, each card fills the width of the screen. I kept the title and summary over the darker part of the photo in both layouts so they’re easy to read. The arrow in the corner opens the full page.
 
-### Following the A382 through Devon
+### Planning roadworks on the A382 in Devon
 
-The A382 case study follows the stretch of road from Drumbridges to Newton Abbot. It shows how the team used traffic and emissions data to plan roadworks and consider the impact on nearby communities.
+The case study card leads with the route from Drumbridges to Newton Abbot. The line below it tells you what the team analysed, so you can judge whether the work is relevant even if you’ve never driven that road.
 
-On the case study card, the route name comes first. The short line underneath explains what the team analysed. That gives visitors enough information to decide whether the project is relevant, even if they’ve never heard of Drumbridges.
+For the A382 project, the team used traffic and emissions data to model traffic flow and air quality. Those models helped the project team plan construction and assess how the work might affect people living nearby.
 
-You can compare the service pages and follow the A382 case study on the [365 Surveys website.](https://365surveys.vercel.app/)
+[Explore the **365 Surveys** website](https://365surveys.vercel.app/)
