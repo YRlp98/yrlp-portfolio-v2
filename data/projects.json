@@ -193,6 +193,8 @@
     },
     {
         "title": "YRlp's website",
+        "slug": "yrlp-portfolio-v2",
+        "website": "https://yrlp.ir/",
         "image": "/images/projects/yrlp-website-ss1-min.webp",
         "imageWidth": 1380,
         "imageHeight": 884,
