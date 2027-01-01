@@ -65,6 +65,11 @@
     },
     {
         "title": "Fewzed — Website Design & Development",
+        "slug": "fewzed",
+        "client": "Fewzed Ltd",
+        "website": "https://fewzed-v2.vercel.app/",
+        "imageWidth": 752,
+        "imageHeight": 564,
         "image": "https://cdn.dribbble.com/userupload/49411095/file/919abcffea0b3639f4eb0c71e03a64c9.png?resize=752x&vertical=center",
         "alt": "Fewzed website for a multidisciplinary team supporting highways, transport, and construction projects.",
         "link": "https://dribbble.com/shots/27834028-Fewzed-Website-Design-Development",
