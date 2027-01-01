@@ -348,22 +348,22 @@ section { margin-top: var(--section-gap); }
 .track {
   display: flex;
   container-type: inline-size;
-  gap: 20px;
-  padding-block: 12px;
-  margin-top: 1.75rem;
+  gap: 1.25rem;
+  padding-block: 1rem;
+  margin-top: 1rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 figure {
-  flex: 0 0 calc((100% - 40px) / 4);
+  flex: 0 0 calc((100% - 3.75rem) / 4);
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
-figure.wide { flex-basis: calc(50% - 20px); }
+figure.wide { flex-basis: calc(50% - 0.625rem); }
 figure button {
-  height: calc((50cqi - 20px) * 933 / 1686);
+  height: calc((50cqi - 0.625rem) * 933 / 1686);
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 figure button:focus-visible { outline-offset: -4px; }
@@ -371,7 +371,7 @@ figure img { height: 100%; object-fit: cover; }
 figure:where(.settings, .wide) img { object-position: top; }
 figure:is(.driver, .studies) img { object-fit: contain; }
 figure:is(.small, .medium) img { width: 78%; height: 74%; object-fit: contain; }
-figcaption { margin-top: 1rem; color: var(--color-text-muted); }
+figcaption { margin-top: 0.875rem; line-height: 1.4; color: var(--color-text-muted); }
 
 .details {
   align-items: baseline;
@@ -381,11 +381,13 @@ figcaption { margin-top: 1rem; color: var(--color-text-muted); }
 
 .facts {
   display: grid;
-  gap: 1rem;
+  gap: 0.75rem;
   border-inline-start: 2px solid var(--color-accent);
   padding-inline-start: 20px;
 }
 .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+.facts div + div { border-top: 1px solid var(--color-border); padding-top: 0.75rem; }
+dd { margin-inline-start: auto; text-align: end; }
 dt { color: var(--color-text-muted); }
 .fact-link {
   display: inline-flex;
@@ -403,13 +405,14 @@ dt { color: var(--color-text-muted); }
 }
 .prose :deep(p) { text-wrap: pretty; }
 .prose :deep(> * + *) { margin-top: 1rem; }
-.story { grid-column: 1 / -1; }
+.story { grid-column: 1; }
 .story :deep(> * + *) { margin-top: 1.25rem; }
 .prose :deep(:is(h2, h3, h4)) {
   margin-top: 2.75rem;
   font-size: clamp(1.375rem, 2vw, 1.625rem);
   line-height: 1.25;
 }
+.story :deep(> :first-child) { margin-top: 0; }
 .prose :deep(:is(ol, ul)) { padding-inline-start: 1.75rem; }
 .prose :deep(li) { padding-inline-start: 0.375rem; }
 .prose :deep(li + li) { margin-top: 0.875rem; }
@@ -486,6 +489,30 @@ dialog img {
 @media (max-width: 1050px) {
   .actions { gap: 0.5rem; }
   .overview p { font-size: 1.0625rem; }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  figure { flex-basis: calc((100% - 2.5rem) / 3); }
+  figure.wide { flex-basis: calc((200% - 1.25rem) / 3); }
+  figure button { height: calc((200cqi - 1.25rem) / 3 * 933 / 1686); }
+}
+@media screen and (min-width: 768px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 34%);
+    align-items: start;
+  }
+  .facts {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .details:has(.story) .facts { grid-row: 2 / 4; }
+}
+@media screen and (min-width: 768px) and (min-height: 36rem) {
+  /* Keep the viewport as the sticky sidebar’s scroll container. */
+  :global(body:has(.project-detail)) { overflow-x: clip !important; overflow-y: visible; }
+  .details:has(.story) .facts {
+    position: sticky;
+    top: 7rem;
+  }
 }
 @media (max-width: 767px) {
   .project-detail { padding-top: max(1rem, env(safe-area-inset-top)); }
