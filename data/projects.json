@@ -97,6 +97,13 @@
         "link": "https://sytemonitor.co.uk/home",
         "website": "https://sytemonitor.co.uk/home",
         "documentation": "https://sytemonitor.co.uk/help/",
+        "screenshots": [
+            { "key": "home", "src": "/images/projects/sytemonitor/home.webp", "width": 1440, "height": 870 },
+            { "key": "mobile", "src": "/images/projects/sytemonitor/mobile.webp", "width": 780, "height": 1520 },
+            { "key": "mobileDocs", "src": "/images/projects/sytemonitor/mobile-guide.webp", "width": 780, "height": 1520 },
+            { "key": "docs", "src": "/images/projects/sytemonitor/docs.webp", "width": 1440, "height": 870 },
+            { "key": "mapGuide", "src": "/images/projects/sytemonitor/map-guide.webp", "width": 2880, "height": 1740 }
+        ],
         "tags": [
             { "value": "Designing", "color": "#FB4B8A" },
             { "value": "Web", "color": "#4D848B" }
