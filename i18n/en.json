@@ -1,4 +1,11 @@
 {
+  "errorPage": {
+    "heading": "Error",
+    "missing": "We couldn’t find that page. The address may be wrong or the page may have moved.",
+    "failed": "We couldn’t load this page. Please try again in a few minutes.",
+    "back": "Go back",
+    "home": "Return to the homepage"
+  },
   "skipToContent": "Skip to content",
   "primaryNavigation": "Primary",
   "mobileNavigation": "Mobile",
